@@ -116,8 +116,8 @@ import * as THREE from 'three';
   var dgeo = new THREE.BufferGeometry();
   dgeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
   var dmat = new THREE.PointsMaterial({
-    size: 0.85, map: sprite, color: new THREE.Color(0x9fb4c6),
-    transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
+    size: 0.72, map: sprite, color: new THREE.Color(0x9fb4c6),
+    transparent: true, opacity: 0.34, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
   });
   dust = new THREE.Points(dgeo, dmat);
   world.add(dust);

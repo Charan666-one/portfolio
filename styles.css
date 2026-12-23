@@ -694,16 +694,15 @@ body.no-gl .atmos {
 }
 
 /* ============================================================
-   CINEMATIC REVEALS (bolder: rise + scale + blur-in)
+   CINEMATIC REVEALS (crisp: rise + fade, no blur)
    ============================================================ */
 .rv {
-  opacity: 0; transform: translateY(40px) scale(.986); filter: blur(7px);
-  transition: opacity .72s cubic-bezier(.2,.6,.25,1),
-              transform .72s cubic-bezier(.2,.6,.25,1),
-              filter .72s ease;
-  will-change: opacity, transform, filter;
+  opacity: 0; transform: translateY(26px);
+  transition: opacity .6s cubic-bezier(.2,.6,.25,1),
+              transform .6s cubic-bezier(.2,.6,.25,1);
+  will-change: opacity, transform;
 }
-.rv.in { opacity: 1; transform: none; filter: none; }
+.rv.in { opacity: 1; transform: none; }
 .d5 { transition-delay: .30s } .d6 { transition-delay: .36s }
 
 /* Hero gets a cinematic depth cue */
@@ -746,7 +745,7 @@ body.no-gl .atmos {
 .cs-overlay {
   position: fixed; inset: 0; z-index: 2000; display: none;
   overflow-y: auto; -webkit-overflow-scrolling: touch;
-  background: rgba(3,4,7,0.64); backdrop-filter: blur(16px) saturate(118%);
+  background: rgba(3,4,7,0.72); backdrop-filter: blur(9px) saturate(115%);
   opacity: 0; transition: opacity .4s ease;
 }
 .cs-overlay.open { display: block; opacity: 1; }
