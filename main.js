@@ -59,7 +59,7 @@
        labels and cards get a bounded parallax so the page reads in layers.
        Stays readable (only the lower edge fades) and runs only while
        scrolling (rAF-throttled). Motion is scaled down on small screens. */
-    var mo = rvSmall ? 0.6 : 1;                           // motion scale (gentler on phones)
+    var mo = rvSmall ? 0.72 : 1;                          // motion scale (a touch gentler on phones)
     revealEls.forEach(function (el) { el.classList.add('in'); el.style.transition = 'none'; });
     var rvTops = new Array(revealEls.length);
     var rvH = new Array(revealEls.length);
@@ -74,22 +74,22 @@
       for (i = 0; i < revealEls.length; i++) {             // write pass (transforms only)
         var el = revealEls[i], cl = el.classList;
         var r = rvTops[i] / vh;
-        var k = clampR((0.96 - r) / 0.26);                 // reveal as it enters from the bottom
-        var y = (1 - k) * 34 * mo;                         // rise
-        var c = bound((rvTops[i] + rvH[i] / 2) / vh - 0.5, 0.9);  // centre offset from mid-viewport
+        var k = clampR((0.98 - r) / 0.30);                 // wider reveal band → more visible fade
+        var rise = (1 - k) * 54 * mo;                      // bold entrance rise
+        var c = bound((rvTops[i] + rvH[i] / 2) / vh - 0.5, 0.92);  // centre offset from mid-viewport
         var tf;
         if (cl.contains('h-sec')) {
-          y += c * 46 * mo;                                // strong heading parallax
-          tf = 'translateY(' + y.toFixed(1) + 'px) scale(' + (0.965 + 0.035 * k).toFixed(4) + ')';
+          tf = 'translateY(' + (rise + c * 80 * mo).toFixed(1) + 'px) scale(' + (0.90 + 0.10 * k).toFixed(4) + ')';  // bold heading parallax + zoom
         } else if (cl.contains('label')) {
-          y += c * 34 * mo;                                // label drift
-          tf = 'translateY(' + y.toFixed(1) + 'px)';
-        } else if (cl.contains('entry') || cl.contains('scard') || cl.contains('fcard') ||
+          tf = 'translateY(' + (rise + c * 58 * mo).toFixed(1) + 'px)';  // label drift
+        } else if (cl.contains('scard')) {
+          // strong entrance, but clear the transform once settled so the card hover-lift still works
+          tf = k >= 1 ? '' : 'translateY(' + rise.toFixed(1) + 'px) scale(' + (0.965 + 0.035 * k).toFixed(4) + ')';
+        } else if (cl.contains('entry') || cl.contains('fcard') ||
                    cl.contains('tl') || cl.contains('hack') || cl.contains('skgroup')) {
-          y += c * 12 * mo;                                // subtle depth parallax on cards
-          tf = 'translateY(' + y.toFixed(1) + 'px)';
+          tf = 'translateY(' + (rise + c * 26 * mo).toFixed(1) + 'px) scale(' + (0.965 + 0.035 * k).toFixed(4) + ')';  // depth parallax + lift
         } else {
-          tf = (y > 0.1 || y < -0.1) ? 'translateY(' + y.toFixed(1) + 'px)' : 'none';
+          tf = (rise > 0.1) ? 'translateY(' + rise.toFixed(1) + 'px)' : 'none';
         }
         el.style.opacity = k.toFixed(3);
         el.style.transform = tf;
