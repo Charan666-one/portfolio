@@ -7,23 +7,20 @@
 
 <meta name="description" content="P. Sri Sai Charan — third-year B.Tech CSE (AI & ML) student at Vardhaman College of Engineering, Hyderabad. I build the systems around the models: developer intelligence, AI agents, ML serving, and modular architecture.">
 <meta name="author" content="P. Sri Sai Charan">
-<meta name="theme-color" content="#08090D">
+<meta name="theme-color" content="#06050C">
 <link rel="canonical" href="https://charan666-one.github.io/portfolio/">
 
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="P. Sri Sai Charan">
 <meta property="og:title" content="P. Sri Sai Charan — AI/ML Engineer">
-<meta property="og:description" content="I build the systems around the models. Developer intelligence, AI agents, ML serving, and modular architecture — from a third-year AI/ML engineering student in Hyderabad.">
+<meta property="og:description" content="Building what's next. Intelligent systems, meaningful engineering — from a third-year AI/ML engineering student in Hyderabad.">
 <meta property="og:url" content="https://charan666-one.github.io/portfolio/">
 <meta property="og:image" content="https://charan666-one.github.io/portfolio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="P. Sri Sai Charan — AI/ML Engineer">
-<meta name="twitter:description" content="I build the systems around the models. Developer intelligence, AI agents, ML serving, and modular architecture.">
+<meta name="twitter:description" content="Building what's next. Intelligent systems, meaningful engineering.">
 <meta name="twitter:image" content="https://charan666-one.github.io/portfolio/og.png">
 
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -31,183 +28,230 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Great+Vibes&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="styles.css">
-
-<script>
-  (function () {
-    document.documentElement.className += ' js';
-    document.addEventListener('DOMContentLoaded', function () {
-      var c = document.getElementById('heroCinema');
-      if (c) requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('play'); }); });
-    });
-  })();
-</script>
+<script>document.documentElement.className+=' js';</script>
 </head>
 <body>
 
-<div class="bg-grid" aria-hidden="true"></div>
-<div id="progress" aria-hidden="true"></div>
+<div id="intro" aria-hidden="true">
+  <div class="intro-sig">Charan<span class="dot">.</span></div>
+  <div class="intro-sub">AI Engineer · Full-Stack Developer</div>
+  <div class="intro-skip">click anywhere to enter</div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
 
 <!-- ============================ NAV ============================ -->
 <nav class="nav" id="nav" aria-label="Primary">
-  <a href="#top" class="brand"><span class="dot" aria-hidden="true"></span>Charan</a>
+  <a href="#top" class="brand"><span class="d" aria-hidden="true"></span>Charan</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#build">Expertise</a></li>
     <li><a href="#work">Work</a></li>
-    <li><a href="#systems">Systems</a></li>
-    <li><a href="#hackathons">Hackathons</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#research">Research</a></li>
+    <li><a href="#systems">Under the Hood</a></li>
     <li><a href="#journey">Journey</a></li>
-    <li><a href="#contact">Contact</a></li>
   </ul>
-  <a href="#contact" class="nav-cta">Get in touch →</a>
+  <a href="#contact" class="nav-cta">Let's talk →</a>
   <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-close" id="mobileClose" aria-label="Close menu">✕</button>
-  <a href="#about">About</a>
-  <a href="#work">Work</a>
-  <a href="#systems">Systems</a>
-  <a href="#hackathons">Hackathons</a>
-  <a href="#skills">Skills</a>
-  <a href="#research">Research</a>
-  <a href="#journey">Journey</a>
-  <a href="#contact">Contact</a>
+  <a href="#about"><span>02</span>About</a>
+  <a href="#build"><span>03</span>What I Build</a>
+  <a href="#work"><span>04</span>Work</a>
+  <a href="#systems"><span>05</span>Under the Hood</a>
+  <a href="#experiments"><span>06</span>Experiments</a>
+  <a href="#journey"><span>07</span>Journey</a>
+  <a href="#contact"><span>08</span>Contact</a>
 </div>
+
+<aside class="rail" id="rail" aria-hidden="true">
+  <a href="#top" class="on" data-sec="top">01</a>
+  <a href="#about" data-sec="about">02</a>
+  <a href="#build" data-sec="build">03</a>
+  <a href="#work" data-sec="work">04</a>
+  <a href="#systems" data-sec="systems">05</a>
+  <a href="#experiments" data-sec="experiments">06</a>
+  <a href="#journey" data-sec="journey">07</a>
+  <a href="#contact" data-sec="contact">08</a>
+</aside>
 
 <main id="top">
 
-<!-- ============================ HERO (cinematic scroll-told) ============================ -->
-<div class="hero-cinema" id="heroCinema">
-<div class="hero-pin">
-<header class="hero section" style="border-top:none">
-  <div class="wrap hero-inner">
-    <div class="hero-copy">
-      <span class="pill hero-beat" style="--d:0s"><span class="live" aria-hidden="true"></span>Open to internships · Hyderabad, IN</span>
-      <h1 class="hero-name hero-beat" style="--d:.08s">P. Sri Sai&nbsp;Charan</h1>
-      <p class="hero-role hero-beat" style="--d:.16s"><b>AI/ML Engineering</b></p>
-      <p class="hero-sub hero-beat" style="--d:.24s">Third-year B.Tech CSE (AI&nbsp;&amp;&nbsp;ML) at Vardhaman College of Engineering, Hyderabad. <span class="typed" id="typed"></span><span class="caret" aria-hidden="true">▍</span></p>
+<!-- ============================ HERO ============================ -->
+<header class="hero" id="hero">
+  <div class="hero-main">
+    <p class="eyebrow">Hi, I'm</p>
+    <h1 class="signature">Charan<span class="dot">.</span></h1>
+    <p class="hero-tag"><b>I build intelligent products and full-stack systems</b> that turn ambitious ideas into working software — a third-year AI&nbsp;&amp;&nbsp;ML engineer in Hyderabad.</p>
 
-      <div class="hero-ctas hero-beat" style="--d:.34s">
-        <a href="#work" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          View work
-        </a>
-        <a href="Resume.pdf?v=2026-09" class="btn btn-ghost" download="P_Sri_Sai_Charan_Resume.pdf">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Résumé
-        </a>
-        <a href="https://github.com/Charan666-one" class="btn btn-ghost" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-          GitHub
-        </a>
-      </div>
-
-      <div class="hero-stats hero-beat" style="--d:.46s">
-        <div class="stat"><div class="num">8.45</div><div class="lbl">CGPA</div></div>
-        <div class="stat"><div class="num">16</div><div class="lbl">Projects</div></div>
-        <div class="stat"><div class="num">7</div><div class="lbl">Hackathons</div></div>
-        <div class="stat"><div class="num">2028</div><div class="lbl">Graduating</div></div>
-      </div>
+    <div class="ctas">
+      <a class="btn btn-primary magnetic" href="#work">View my work
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#contact">Let's talk</a>
     </div>
 
-    <figure class="hero-photo hero-beat" style="--d:.2s">
+    <div class="meta">
+      <span class="loc"><span class="pin" aria-hidden="true"></span>Hyderabad, IN · Open to internships</span>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="https://linkedin.com/in/pedaboini-sri-sai-charan-27389a27a" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="https://github.com/Charan666-one" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>
+    </div>
+  </div>
+
+  <figure class="plate">
+    <span class="ring" aria-hidden="true"></span>
+    <span class="ring-glow" aria-hidden="true"></span>
+    <span class="annot">third-year · AI&nbsp;&amp;&nbsp;ML</span>
+    <div class="portrait">
       <picture>
-        <source srcset="Profile.webp" type="image/webp">
-        <img src="Profile.jpeg" alt="Portrait of P. Sri Sai Charan" width="330" height="330" fetchpriority="high">
+        <source srcset="hero.webp" type="image/webp">
+        <img src="hero.jpg" alt="Portrait of P. Sri Sai Charan" width="440" height="440" fetchpriority="high">
       </picture>
-      <figcaption>Hyderabad · B.Tech AIML</figcaption>
-    </figure>
-  </div>
-</header>
-</div>
-</div>
+    </div>
+  </figure>
 
-<!-- ticker -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-tag"><span class="tk-dot"></span>Live&nbsp;Stack</div>
-  <div class="ticker-rows">
-    <div class="ticker-mask">
-      <div class="ticker-track a">
-        <span class="ti hot">Python</span><span class="ti hot">FastAPI</span><span class="ti key">React</span><span class="ti key">TypeScript</span><span class="ti">Scikit-learn</span><span class="ti key">PostgreSQL</span><span class="ti hot">tree-sitter</span><span class="ti">Next.js</span><span class="ti">Node.js</span><span class="ti key">Docker</span><span class="ti">Vite</span><span class="ti">Tailwind</span>
-        <span class="ti hot">Python</span><span class="ti hot">FastAPI</span><span class="ti key">React</span><span class="ti key">TypeScript</span><span class="ti">Scikit-learn</span><span class="ti key">PostgreSQL</span><span class="ti hot">tree-sitter</span><span class="ti">Next.js</span><span class="ti">Node.js</span><span class="ti key">Docker</span><span class="ti">Vite</span><span class="ti">Tailwind</span>
-      </div>
-    </div>
-    <div class="ticker-mask">
-      <div class="ticker-track b">
-        <span class="ti hot">Knowledge Graphs</span><span class="ti">AST</span><span class="ti hot">RAG</span><span class="ti">Multi-Agent</span><span class="ti">Dependency Analysis</span><span class="ti">spaCy</span><span class="ti">Prisma</span><span class="ti">SQLAlchemy</span><span class="ti">Ollama</span><span class="ti hot">Vector Search</span><span class="ti">JWT</span><span class="ti">networkx</span>
-        <span class="ti hot">Knowledge Graphs</span><span class="ti">AST</span><span class="ti hot">RAG</span><span class="ti">Multi-Agent</span><span class="ti">Dependency Analysis</span><span class="ti">spaCy</span><span class="ti">Prisma</span><span class="ti">SQLAlchemy</span><span class="ti">Ollama</span><span class="ti hot">Vector Search</span><span class="ti">JWT</span><span class="ti">networkx</span>
+  <a class="scrollcue" href="#film"><span class="track"></span>Scroll to explore</a>
+</header>
+
+<!-- ============================ STORY — scroll-told pipeline ============================ -->
+<section id="film" aria-label="How I build">
+  <div class="film-sticky">
+    <svg class="story-graph" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g class="sg-edges" stroke-width="1">
+        <line x1="120" y1="150" x2="340" y2="90"/><line x1="340" y1="90" x2="520" y2="210"/>
+        <line x1="120" y1="150" x2="300" y2="300"/><line x1="300" y1="300" x2="520" y2="210"/>
+        <line x1="520" y1="210" x2="760" y2="130"/><line x1="760" y1="130" x2="980" y2="250"/>
+        <line x1="520" y1="210" x2="700" y2="400"/><line x1="700" y1="400" x2="980" y2="250"/>
+        <line x1="300" y1="300" x2="520" y2="470"/><line x1="520" y1="470" x2="700" y2="400"/>
+        <line x1="760" y1="130" x2="1080" y2="430"/><line x1="700" y1="400" x2="900" y2="540"/>
+      </g>
+      <g class="sg-nodes">
+        <circle cx="120" cy="150" r="4" class="pulse" style="animation-delay:0s"/>
+        <circle cx="340" cy="90" r="3" class="pulse" style="animation-delay:.6s"/>
+        <circle cx="300" cy="300" r="5" class="pulse" style="animation-delay:1.1s"/>
+        <circle cx="520" cy="210" r="6" class="pulse red" style="animation-delay:.3s"/>
+        <circle cx="760" cy="130" r="4" class="pulse" style="animation-delay:1.4s"/>
+        <circle cx="700" cy="400" r="5" class="pulse cyan" style="animation-delay:.9s"/>
+        <circle cx="520" cy="470" r="3" class="pulse" style="animation-delay:1.7s"/>
+        <circle cx="980" cy="250" r="5" class="pulse cyan" style="animation-delay:.5s"/>
+        <circle cx="1080" cy="430" r="3" class="pulse" style="animation-delay:2s"/>
+        <circle cx="900" cy="540" r="4" class="pulse red" style="animation-delay:1.2s"/>
+      </g>
+    </svg>
+    <div class="film-red" id="filmRed" aria-hidden="true"></div>
+    <div class="film-cap" id="filmCap">
+      <p class="film-kicker">How I build</p>
+      <h2>I build the <span class="script">systems</span><br>around the models.</h2>
+      <div class="pipeline" id="pipeline">
+        <div class="pfill" id="pfill" aria-hidden="true"></div>
+        <div class="pstage"><span class="pdot"></span><b>Data</b><small>parsing · graphs</small></div>
+        <div class="pstage"><span class="pdot"></span><b>Models</b><small>ML · RAG · agents</small></div>
+        <div class="pstage"><span class="pdot"></span><b>Systems</b><small>APIs · architecture</small></div>
+        <div class="pstage"><span class="pdot"></span><b>Decisions</b><small>you can act on</small></div>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- ============================ ABOUT ============================ -->
-<section id="about" class="section">
+<section id="about" class="section alt">
   <div class="wrap">
-    <span class="label rv">01 — About</span>
+    <div class="chead rv">
+      <div class="ctag"><span class="n">CH.02</span><span class="l"></span><span class="t">Beyond the Title</span></div>
+      <h2 class="h-sec">The person behind <span class="serif">the engineering.</span></h2>
+    </div>
+
     <div class="about-grid">
-      <div class="about-copy">
-        <h2 class="rv">I build the systems <em>around</em> the models — not just the models themselves.</h2>
-        <p class="rv d1">I'm a third-year B.Tech student in Computer Science (AI&nbsp;&amp;&nbsp;ML) at <strong>Vardhaman College of Engineering, Hyderabad.</strong> My focus is the intersection of machine learning and practical software engineering.</p>
-        <p class="rv d2">Most of my work is about the <strong>last mile problem in AI</strong> — turning a model's output into something a person can actually act on: FastAPI services, real data layers, dashboards, auth, and the architecture that holds it together. I find that mile genuinely interesting to solve.</p>
-        <p class="rv d3">My work has moved from <em>"I can build an application"</em> toward <em>"I can design intelligent systems."</em> That progression — fundamentals, then full-stack, then ML, then agents, then systems thinking — is the thing I'm actually optimizing for.</p>
-
-        <div class="code rv d3" role="img" aria-label="Focus areas summarized as a code block">
-          <div class="bar" aria-hidden="true"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>
-          <div><span class="cm"># focus.py</span></div>
-          <div><span class="k">focus</span> = [<span class="s">"developer_intelligence"</span>, <span class="s">"ai_agents"</span>,</div>
-          <div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="s">"modular_architecture"</span>, <span class="s">"ml_systems"</span>]</div>
-          <div><span class="k">fundamentals</span> = [<span class="s">"dsa"</span>, <span class="s">"dbms"</span>, <span class="s">"os"</span>, <span class="s">"gate_cs_2027"</span>]</div>
-          <div><span class="k">building</span> = <span class="s">"codelens_ai"</span></div>
-          <div><span class="k">looking_for</span> = <span class="s">"internship"</span>&nbsp;&nbsp;<span class="cm"># SWE / ML / AI systems</span></div>
+      <div class="about-left rv">
+        <div class="idcard">
+          <div class="idcard-top">
+            <span class="live"><span class="d"></span>Open to internships</span>
+            <span class="idcard-tag">AI / ML</span>
+          </div>
+          <div class="idcard-mono">C<span class="dot">.</span></div>
+          <h3 class="idcard-name">P. Sri Sai Charan</h3>
+          <p class="idcard-role">AI &amp; ML Engineer · Hyderabad, IN</p>
+          <dl class="idcard-rows">
+            <div><dt>College</dt><dd>Vardhaman College of Engineering</dd></div>
+            <div><dt>Program</dt><dd>B.Tech CSE (AI&nbsp;&amp;&nbsp;ML) · 2024–2028</dd></div>
+            <div><dt>CGPA</dt><dd>8.45 · 3rd year</dd></div>
+            <div><dt>Now</dt><dd>Building CodeLens · GATE&nbsp;CS 2027 prep</dd></div>
+          </dl>
         </div>
+      </div>
 
-        <div class="trajectory rv d4" aria-label="Engineering trajectory">
+      <div class="about-narrative" id="narrative">
+        <p>I'm most interested in <span class="hl">what happens behind the interface</span> — how a system thinks, how its parts talk, and how an idea becomes something reliable and scalable.</p>
+        <p>Most of my work is the <span class="hl">last mile of AI</span>: turning a model's output into something a person can act on — FastAPI services, real data layers, auth, and the architecture that holds it together.</p>
+
+        <div class="trajectory" aria-label="Engineering trajectory">
           <span class="step">Applications</span><span class="arrow">→</span>
           <span class="step">Full-Stack</span><span class="arrow">→</span>
           <span class="step">Machine Learning</span><span class="arrow">→</span>
           <span class="step">AI Agents</span><span class="arrow">→</span>
-          <span class="step">Developer Intelligence</span><span class="arrow">→</span>
           <span class="step now">Modular AI Systems</span>
         </div>
-      </div>
 
-      <div class="about-cards">
-        <div class="cap rv">
-          <h3><span class="ic" aria-hidden="true">◆</span>Systems Thinking</h3>
-          <p>I treat ML projects as end-to-end engineering problems — data pipelines, API boundaries, storage, and user-facing outputs — not just model accuracy.</p>
-        </div>
-        <div class="cap rv d1">
-          <h3><span class="ic" aria-hidden="true">◆</span>Full-Stack ML</h3>
-          <p>Comfortable from Pandas/Scikit-learn model work to FastAPI services, relational schemas with migrations, and React/TypeScript dashboards.</p>
-        </div>
-        <div class="cap rv d2">
-          <h3><span class="ic" aria-hidden="true">◆</span>Architecture &amp; Modularity</h3>
-          <p>I design for replaceable, independently-evolvable parts — additive modules, plugin-style capabilities, and clean separation of concerns.</p>
-        </div>
-        <div class="cap rv d3">
-          <h3><span class="ic" aria-hidden="true">◆</span>Fundamentals in Parallel</h3>
-          <p>DSA in Java, DBMS, operating systems, and GATE CS 2027 prep run alongside the building — the theory underneath the systems.</p>
+        <div class="caps">
+          <div class="cap"><h3><span class="ic">◆</span>Systems Thinking</h3><p>ML as end-to-end engineering — data, APIs, storage, UI — not just model accuracy.</p></div>
+          <div class="cap"><h3><span class="ic">◆</span>Full-Stack ML</h3><p>Scikit-learn / Pandas to FastAPI services, SQL schemas, and React/TypeScript dashboards.</p></div>
+          <div class="cap"><h3><span class="ic">◆</span>Modular Architecture</h3><p>Replaceable, independently-evolvable parts with clean separation of concerns.</p></div>
+          <div class="cap"><h3><span class="ic">◆</span>Fundamentals</h3><p>DSA, DBMS, OS and GATE CS 2027 prep — the theory under the systems.</p></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============================ WORK ============================ -->
-<section id="work" class="section">
+<!-- ============================ CH.03 WHAT I BUILD ============================ -->
+<section id="build" class="section">
   <div class="wrap">
-    <span class="label rv">02 — Selected Work</span>
-    <h2 class="h-sec rv">The work, honestly graded.</h2>
-    <p class="sub rv d1">These projects aren't random. They trace an increasing arc of technical ambition — from applications, through full-stack systems and machine learning, into AI agents and modular architecture. Every one carries a visible maturity tag: <strong style="color:var(--st-shipped)">shipped</strong>, <strong style="color:var(--st-progress)">in&nbsp;progress</strong>, or <strong style="color:var(--st-concept)">concept</strong>. Nothing here is dressed up as more finished than it is.</p>
+    <div class="chead rv">
+      <div class="ctag"><span class="n">CH.03</span><span class="l"></span><span class="t">What I Build</span></div>
+      <h2 class="h-sec">Four disciplines, <span class="serif">one engineer.</span></h2>
+      <p class="sub">Not a wall of logos — the kinds of systems I actually build, and the projects that prove each one. Only verified relationships are listed.</p>
+    </div>
 
-    <!-- FILTER -->
-    <div class="filters rv d2" role="group" aria-label="Filter projects">
+    <div class="disc">
+      <div class="dcard rv"><div class="dnum">01</div>
+        <h3>Intelligent Systems</h3>
+        <p>AI agents, machine-learning pipelines, intelligent applications and automated workflows — where a model's output becomes a decision someone can trust.</p>
+        <div class="dtags"><span class="blue">CodeLens AI</span><span class="blue">RedBlue</span><span class="blue">WaveX</span><span>DISCLOSURE</span><span>Fraud Detection Agent</span></div>
+      </div>
+      <div class="dcard rv d1"><div class="dnum">02</div>
+        <h3>Systems Engineering</h3>
+        <p>Architecture, dependencies, backend infrastructure, data flow and scalable design — the structure that lets a system grow for years instead of rotting in months.</p>
+        <div class="dtags"><span class="blue">ORIGAMI</span><span class="blue">SUSTAINA</span><span>CodeLens AI</span><span>Additive modules</span></div>
+      </div>
+      <div class="dcard rv d2"><div class="dnum">03</div>
+        <h3>Product Development</h3>
+        <p>Full-stack applications, developer tools, interfaces, APIs and databases — React/TypeScript front ends over FastAPI and Node services with real data layers and auth.</p>
+        <div class="dtags"><span class="blue">CareerLens</span><span>Nexus Pro</span><span>SpotIt</span><span>Shortify</span><span>DISCLOSURE</span></div>
+      </div>
+      <div class="dcard rv d3"><div class="dnum">04</div>
+        <h3>Research &amp; Exploration</h3>
+        <p>Technical experiments, prototypes, applied problem-solving and research — including a graph-based career-guidance paper in preparation and local-first systems I'm exploring.</p>
+        <div class="dtags"><span class="blue">CareerLens — IEEE (in prep)</span><span>LIFEOS</span><span>Agent prototypes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CH.04 SELECTED WORK ============================ -->
+<section id="work" class="section alt">
+  <div class="wrap">
+    <div class="chead rv">
+      <div class="ctag"><span class="n">CH.04</span><span class="l"></span><span class="t">Selected Engineering Work</span></div>
+      <h2 class="h-sec">The work, <span class="serif">honestly graded.</span></h2>
+      <p class="sub">An arc from applications to full-stack ML to AI agents. Every project carries an honest maturity tag — <strong style="color:var(--st-ship)">shipped</strong>, <strong style="color:var(--st-prog)">in&nbsp;progress</strong>, or <strong style="color:var(--st-concept)">concept</strong>. Tap any to open it.</p>
+    </div>
+
+    <div class="filters rv d1" role="group" aria-label="Filter projects">
       <button class="filter" data-filter="all" aria-pressed="true">All</button>
       <button class="filter" data-filter="flagship" aria-pressed="false">Flagship</button>
       <button class="filter" data-filter="shipped" aria-pressed="false">Shipped</button>
@@ -219,37 +263,30 @@
       <button class="filter" data-filter="iot" aria-pressed="false">IoT</button>
     </div>
 
-    <!-- ===== FLAGSHIP INDEX ===== -->
-    <p class="label muted rv" style="margin-bottom:0">Flagship work</p>
+    <p class="lbl-sm rv">Flagship work</p>
     <div class="index" id="flagship">
 
-      <!-- 001 REDBLUE / BLACKBOX -->
+      <!-- 001 REDBLUE -->
       <article class="entry rv" data-flag="flagship" data-status="progress" data-cat="ai systems fullstack">
         <button class="entry-head" aria-expanded="false" aria-controls="d-redblue">
           <span class="entry-num">001</span>
           <span class="entry-main">
-            <span class="entry-title">RedBlue <span class="muted" style="font-weight:400">/ BLACKBOX</span></span>
+            <span class="entry-title">RedBlue <span class="muted">/ BLACKBOX</span></span>
             <span class="entry-pos">A security layer for AI agents that doesn't trust the model — it proves the fix by attacking itself again.</span>
             <span class="entry-tech">Python · FastAPI · NetworkX · Pydantic · SQLite · React · TypeScript · Featherless (OpenAI-compatible)</span>
           </span>
-          <span class="entry-right">
-            <span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="entry-detail" id="d-redblue"><div class="detail-inner"><div class="detail-body">
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Give an AI agent tools — a CRM, an inbox, a database — then feed it untrusted content, and a malicious document can hijack its decision-making. This is indirect prompt injection (OWASP&nbsp;LLM01). Conventional security can't see it, because nothing is technically "hacked": the agent simply decides to do harm using access it legitimately has.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>The governing rule is <strong style="color:var(--ink)">the LLM is never the security authority</strong>. A deterministic engine establishes every security fact — execution graph, detection, reachability, blast radius, defense selection, verification. The LLM only writes the human explanation, and its output is provenance-checked: any event ID it references that doesn't exist in the supplied evidence is rejected outright, and the system falls back to a deterministic report rather than trusting it.</p></div>
-              <div class="detail-block"><span class="k">Key decision</span><p>A defense isn't trusted because it sounds right — it's trusted because it was <em>re-tested</em>. After choosing the cheapest intervention that provably severs the attack path (blocking one destination, not killing the agent), the system replays the identical attack against a live target agent with runtime enforcement active, and only reports success if the path is genuinely blocked.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>The governing rule is <strong>the LLM is never the security authority</strong>. A deterministic engine establishes every security fact — execution graph, detection, reachability, blast radius, defense selection, verification. The LLM only writes the human explanation, and its output is provenance-checked: any event ID it references that doesn't exist in the supplied evidence is rejected outright, and the system falls back to a deterministic report rather than trusting it.</p></div>
+              <div class="detail-block"><span class="k">Key decision</span><p>A defense isn't trusted because it sounds right — it's trusted because it was <em>re-tested</em>. After choosing the cheapest intervention that provably severs the attack path, the system replays the identical attack against a live target agent with runtime enforcement active, and only reports success if the path is genuinely blocked.</p></div>
             </div>
             <div>
-              <div class="arch">
-                <div class="arch-h">Deterministic pipeline</div>
-                <div class="flow">
-                  <b>Events</b><span class="fa">→</span><b>Graph</b><span class="fa">→</span><b>Detect</b><span class="fa">→</span><b>Blast radius</b><span class="fa">→</span><b>What-if</b><span class="fa">→</span><b>Defend</b><span class="fa">→</span><b>Re-attack</b><span class="fa">→</span><b>Verify</b>
-                </div>
+              <div class="arch"><div class="arch-h">Deterministic pipeline</div>
+                <div class="flow"><b>Events</b><span class="fa">→</span><b>Graph</b><span class="fa">→</span><b>Detect</b><span class="fa">→</span><b>Blast radius</b><span class="fa">→</span><b>What-if</b><span class="fa">→</span><b>Defend</b><span class="fa">→</span><b>Re-attack</b><span class="fa">→</span><b>Verify</b></div>
               </div>
               <div class="ledger" style="margin-top:1.3rem">
                 <div class="lg-h built">What I actually built</div>
@@ -260,12 +297,11 @@
                   <li class="done"><span class="m">✓</span>Minimum-effective intervention selection — cheapest defense that provably severs the path</li>
                   <li class="done"><span class="m">✓</span>Self-verifying defense: controlled re-attack against a live target agent with runtime enforcement</li>
                   <li class="done"><span class="m">✓</span>LLM investigation layer with schema validation, provenance checks and an offline deterministic fallback</li>
-                  <li class="done"><span class="m">✓</span>React dashboard: execution graph, blast radius, what-if simulation, verification</li>
-                  <li class="done"><span class="m">✓</span><strong style="color:var(--ink)">335 automated tests passing</strong>, with zero network calls in the suite</li>
+                  <li class="done"><span class="m">✓</span><strong>335 automated tests passing</strong>, with zero network calls in the suite</li>
                 </ul>
                 <div class="lg-h todo">Not yet</div>
                 <ul>
-                  <li class="pend"><span class="m">○</span>Failure-pattern memory stores and recalls patterns, but doesn't yet feed the protection decision</li>
+                  <li class="pend"><span class="m">○</span>Failure-pattern memory stores patterns, but doesn't yet feed the protection decision</li>
                   <li class="pend"><span class="m">○</span>Agent-observer SDK and self-protection / safe-mode remain stubs</li>
                   <li class="pend"><span class="m">○</span>One attack scenario proven end-to-end; broader detector coverage still to come</li>
                 </ul>
@@ -274,7 +310,7 @@
                 <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">NetworkX</span><span class="chip">Pydantic</span><span class="chip">SQLite</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Vite</span><span class="chip">pytest</span><span class="chip">LLM integration</span></div>
               </div>
               <div class="detail-links">
-                <a class="dlink" href="https://github.com/MatamAkshith/Red_Blue" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
+                <a class="dlink sec" href="https://github.com/MatamAkshith/Red_Blue" target="_blank" rel="noopener">Repository</a>
               </div>
               <p class="note">Built for HackWave&nbsp;3.0 as a two-person team. I own the AI investigation layer, impact/blast-radius analysis, the what-if → intervention → re-attack → verification loop, and pattern memory.</p>
             </div>
@@ -291,10 +327,7 @@
             <span class="entry-pos">Developer intelligence for codebases — a system that <em>understands</em> a repository, not a chat wrapper over an LLM.</span>
             <span class="entry-tech">Python · tree-sitter · Knowledge graph · git history · FastAPI · React</span>
           </span>
-          <span class="entry-right">
-            <span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="detail-links entry-quick-links" aria-label="CodeLens project links">
           <a class="dlink" href="https://code-lens-smoky.vercel.app/" target="_blank" rel="noopener">↗ Live Demo</a>
@@ -304,23 +337,20 @@
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Understanding an unfamiliar codebase is slow. Most "AI for code" tools answer from raw text — they have no real model of a repository's structure, dependencies, or how one piece relates to another. The answer sounds plausible without being grounded in the actual graph of the code.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>A software knowledge graph, not a chat wrapper: <strong style="color:var(--ink)">tree-sitter</strong> parses every file, resolves the calls and imports between them, and reads git history — then draws one map you can walk from architecture → modules → symbols, in a 2D or 3D view, with the <strong style="color:var(--ink)">blast radius</strong> of any change drawn on it.</p></div>
-              <div class="detail-block"><span class="k">What's actually built</span><p><strong style="color:var(--ink)">Public and deployed — live app + API.</strong> It keeps a reproducible <strong style="color:var(--ink)">Accuracy Ledger</strong>: the latest run scores precision@10 of 0.232 across 1,203 examples from 8 repositories — a narrow <strong style="color:var(--ink)">1.05× over a no-graph baseline</strong>, published openly whether or not the number flatters it. The measurement rigor is the point.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>A software knowledge graph, not a chat wrapper: <strong>tree-sitter</strong> parses every file, resolves the calls and imports between them, and reads git history — then draws one map you can walk from architecture → modules → symbols, in a 2D or 3D view, with the <strong>blast radius</strong> of any change drawn on it.</p></div>
+              <div class="detail-block"><span class="k">What's actually built</span><p><strong>Public and deployed — live app + API.</strong> It keeps a reproducible <strong>Accuracy Ledger</strong>: the latest run scores precision@10 of 0.232 across 1,203 examples from 8 repositories — a narrow <strong>1.05× over a no-graph baseline</strong>, published openly whether or not the number flatters it. The measurement rigor is the point.</p></div>
             </div>
             <div>
-              <div class="arch">
-                <div class="arch-h">Knowledge-graph pipeline</div>
-                <div class="flow">
-                  <b>Repository</b><span class="fa">→</span><b>tree-sitter</b><span class="fa">→</span><b>Calls &amp; imports</b><span class="fa">→</span><b>git history</b><span class="fa">→</span><b>Knowledge graph</b><span class="fa">→</span><b>Blast radius</b><span class="fa">→</span><b>2D / 3D map</b>
-                </div>
+              <div class="arch"><div class="arch-h">Knowledge-graph pipeline</div>
+                <div class="flow"><b>Repository</b><span class="fa">→</span><b>tree-sitter</b><span class="fa">→</span><b>Calls &amp; imports</b><span class="fa">→</span><b>git history</b><span class="fa">→</span><b>Knowledge graph</b><span class="fa">→</span><b>Blast radius</b><span class="fa">→</span><b>2D / 3D map</b></div>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
                 <div class="chips"><span class="chip">Python</span><span class="chip">tree-sitter</span><span class="chip">Knowledge graph</span><span class="chip">git history</span><span class="chip">FastAPI</span><span class="chip">React</span><span class="chip">Docker</span></div>
               </div>
               <div class="detail-links">
-                <a class="dlink" href="https://code-lens-smoky.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live app</a>
-                <a class="dlink sec" href="https://code-lens-j3t4.onrender.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>API</a>
-                <a class="dlink sec" href="https://github.com/Charan666-one/CODE-LENS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22.12.84 1.23 3.22 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
+                <a class="dlink" href="https://code-lens-smoky.vercel.app/" target="_blank" rel="noopener">↗ Live app</a>
+                <a class="dlink sec" href="https://code-lens-j3t4.onrender.com/" target="_blank" rel="noopener">↗ API</a>
+                <a class="dlink sec" href="https://github.com/Charan666-one/CODE-LENS" target="_blank" rel="noopener">Repository</a>
               </div>
             </div>
           </div>
@@ -336,10 +366,7 @@
             <span class="entry-pos">A visual project-execution workspace — plan work as a dependency-aware tree, where local ML and optional AI only ever <em>propose</em>, and nothing is saved until you accept it.</span>
             <span class="entry-tech">Python · FastAPI · SQLite · React · local ML · Groq / Claude · Railway</span>
           </span>
-          <span class="entry-right">
-            <span class="status shipped"><span class="sd" aria-hidden="true"></span>Shipped</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status shipped"><span class="sd"></span>Shipped</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="detail-links entry-quick-links" aria-label="DISCLOSURE project links">
           <a class="dlink" href="https://disclosure-production-43e97c22.up.railway.app" target="_blank" rel="noopener">↗ Live App</a>
@@ -348,12 +375,11 @@
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Personal projects stall because planning tools either dump a flat task list or let AI silently rewrite your plan. The fix is a workspace where the tracker is the single source of truth and every suggestion — ML or AI — is yours to accept or reject.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>A connected execution tree — Project → Phase → Milestone → Task → Subtask, any depth — beside a control panel for overview, dependencies, activity and AI assist. Opening a project resumes it: progress, current phase, blockers, last note and a suggested next action. It runs on <strong style="color:var(--ink)">authenticated, persistent server-side SQLite</strong>, not browser storage.</p></div>
-              <div class="detail-block"><span class="k">The governing rule</span><p><strong style="color:var(--ink)">Suggestions never change your data on their own.</strong> Two intelligence layers sit on top — and every AI feature has a full manual path that does the same job without a model.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>A connected execution tree — Project → Phase → Milestone → Task → Subtask, any depth — beside a control panel for overview, dependencies, activity and AI assist. Opening a project resumes it: progress, current phase, blockers, last note and a suggested next action. It runs on <strong>authenticated, persistent server-side SQLite</strong>, not browser storage.</p></div>
+              <div class="detail-block"><span class="k">The governing rule</span><p><strong>Suggestions never change your data on their own.</strong> Two intelligence layers sit on top — and every AI feature has a full manual path that does the same job without a model.</p></div>
             </div>
             <div>
-              <div class="arch">
-                <div class="arch-h">Two layers, one rule</div>
+              <div class="arch"><div class="arch-h">Two layers, one rule</div>
                 <div class="flow"><b>History</b><span class="fa">→</span><b>Local ML</b><span class="fa">→</span><b>Ranked suggestion</b><span class="fa">→</span><b>You accept</b><span class="fa">→</span><b>Saved</b></div>
               </div>
               <div class="ledger" style="margin-top:1.3rem">
@@ -361,18 +387,18 @@
                 <ul>
                   <li class="done"><span class="m">✓</span>Dependency-aware execution tree — keyboard-driven editing, drag-to-nest, zoom/pan, minimap</li>
                   <li class="done"><span class="m">✓</span>Local ML (pure Python): next-action ranking, completion forecasts, KNN duration estimates over TF-IDF similarity</li>
-                  <li class="done"><span class="m">✓</span><strong style="color:var(--ink)">Honest evaluation</strong> — the duration model is scored by leave-one-out error against a median baseline, and the app says whether it actually beats it</li>
-                  <li class="done"><span class="m">✓</span>Optional Groq / Claude assist via strict structured outputs, re-validated server-side (dates, parents and focus items must exist)</li>
+                  <li class="done"><span class="m">✓</span><strong>Honest evaluation</strong> — the duration model is scored by leave-one-out error against a median baseline, and the app says whether it actually beats it</li>
+                  <li class="done"><span class="m">✓</span>Optional Groq / Claude assist via strict structured outputs, re-validated server-side</li>
                   <li class="done"><span class="m">✓</span>A manual fallback for every AI feature; verified SQLite backups, 30-day soft-delete, full JSON export/import</li>
-                  <li class="done"><span class="m">✓</span><strong style="color:var(--ink)">44 passing pytest tests</strong>; deployed to Railway with debugged production config</li>
+                  <li class="done"><span class="m">✓</span><strong>44 passing pytest tests</strong>; deployed to Railway with debugged production config</li>
                 </ul>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
                 <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLite</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">TF-IDF / KNN</span><span class="chip">Groq</span><span class="chip">Claude</span><span class="chip">pytest</span><span class="chip">Railway</span></div>
               </div>
               <div class="detail-links">
-                <a class="dlink" href="https://disclosure-production-43e97c22.up.railway.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live app</a>
-                <a class="dlink sec" href="https://github.com/Charan666-one/DISCLOSURE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
+                <a class="dlink" href="https://disclosure-production-43e97c22.up.railway.app" target="_blank" rel="noopener">↗ Live app</a>
+                <a class="dlink sec" href="https://github.com/Charan666-one/DISCLOSURE" target="_blank" rel="noopener">Repository</a>
               </div>
             </div>
           </div>
@@ -388,16 +414,13 @@
             <span class="entry-pos">A modular clinic operating system — an evidence-grounded decision-support assistant where the doctor stays the final decision-maker.</span>
             <span class="entry-tech">FastAPI · PostgreSQL · Alembic · RAG · Vector Search · React · Docker</span>
           </span>
-          <span class="entry-right">
-            <span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="entry-detail" id="d-sustaina"><div class="detail-inner"><div class="detail-body">
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Clinical decision-support tools tend to either take the practitioner out of the loop or hand back answers you can't trace. A doctor-facing system needs the opposite: assistance that keeps the clinician in control and makes every recommendation auditable back to its evidence.</p></div>
-              <div class="detail-block"><span class="k">The approach &amp; architecture</span><p>A FastAPI backend built as <strong style="color:var(--ink)">additive, API-compatible modules</strong> — new capabilities are added without breaking existing endpoints. PostgreSQL with Alembic migrations (schema is never rebuilt with <code>create_all</code>, so changes never drop data). A RAG pipeline retrieves materia-medica evidence and optionally generates with an LLM. A React + TypeScript Doctor Portal organizes features into independent modules; Celery handles background work; the audit log is tamper-evident and the AI layer surfaces matched symptoms, evidence, and sources.</p></div>
+              <div class="detail-block"><span class="k">Architecture</span><p>A FastAPI backend built as <strong>additive, API-compatible modules</strong> — new capabilities are added without breaking existing endpoints. PostgreSQL with Alembic migrations (never <code>create_all</code>, so changes never drop data). A RAG pipeline retrieves materia-medica evidence and optionally generates with an LLM. A React + TypeScript Doctor Portal organizes features into independent modules; Celery handles background work; the audit log is tamper-evident.</p></div>
               <div class="detail-block"><span class="k">Key decision</span><p>Graceful degradation was designed in: no LLM key → it returns the retrieved evidence instead of a generated answer; no vector DB → a local file-backed store; no embeddings model → a hashing embedder. The full clinical flow runs on just Python + Postgres.</p></div>
             </div>
             <div>
@@ -411,17 +434,12 @@
                   <li class="done"><span class="m">✓</span>React + TypeScript Doctor Portal; Docker Compose dev stack</li>
                 </ul>
                 <div class="lg-h todo">Not yet</div>
-                <ul>
-                  <li class="pend"><span class="m">○</span>Public deployment</li>
-                  <li class="pend"><span class="m">○</span>Full materia-medica knowledge-base coverage</li>
-                </ul>
+                <ul><li class="pend"><span class="m">○</span>Public deployment</li><li class="pend"><span class="m">○</span>Full materia-medica knowledge-base coverage</li></ul>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
                 <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">PostgreSQL</span><span class="chip">Celery</span><span class="chip">RAG</span><span class="chip">Vector search</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Docker</span><span class="chip">pytest</span></div>
               </div>
-              <div class="detail-links">
-                <a class="dlink" href="https://github.com/Charan666-one/PROJECT-SUSTAIN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
-              </div>
+              <div class="detail-links"><a class="dlink sec" href="https://github.com/Charan666-one/PROJECT-SUSTAIN" target="_blank" rel="noopener">Repository</a></div>
             </div>
           </div>
         </div></div></div>
@@ -436,10 +454,7 @@
             <span class="entry-pos">Turns a résumé into ranked job matches and a prioritized learning roadmap — with every score explainable.</span>
             <span class="entry-tech">FastAPI · PostgreSQL · spaCy · scikit-learn · networkx · React · JWT</span>
           </span>
-          <span class="entry-right">
-            <span class="status shipped"><span class="sd" aria-hidden="true"></span>Shipped</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status shipped"><span class="sd"></span>Shipped</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="detail-links entry-quick-links" aria-label="CareerLens project links">
           <a class="dlink" href="https://career-lens-rho-dusky.vercel.app" target="_blank" rel="noopener">↗ Live Demo</a>
@@ -450,8 +465,8 @@
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Students and recent graduates struggle to translate a résumé into a clear next step. CareerLens answers three questions: which jobs am I aligned to, which skills am I missing for them, and what should I learn next — in what order?</p></div>
-              <div class="detail-block"><span class="k">The approach &amp; architecture</span><p>A user can go end-to-end today: register, log in, upload a résumé, and watch a <strong style="color:var(--ink)">seven-stage analysis pipeline</strong> render progressively. Résumé text is extracted (spaCy, PyMuPDF), skills are normalized against a seed dataset, then jobs are scored by an <strong style="color:var(--ink)">explainable hybrid of three signals</strong> — TF-IDF text similarity, skill-graph proximity (networkx), and market demand — with each score exposing its component breakdown. A roadmap generator prioritizes the highest-impact missing skills. React + TypeScript frontend; FastAPI backend using dependency injection for DB sessions and authenticated users, with a clean service layer for parsing, scoring, and roadmap generation.</p></div>
-              <div class="detail-block"><span class="k">Honest note</span><p>The scoring is intentionally lightweight and rule-based rather than fully semantic or graph-driven — a deliberate MVP foundation. The frontend and FastAPI backend are deployed publicly; the production stack uses Vercel, Render, and Neon PostgreSQL.</p></div>
+              <div class="detail-block"><span class="k">Architecture</span><p>A user can go end-to-end today: register, log in, upload a résumé, and watch a <strong>seven-stage analysis pipeline</strong> render progressively. Résumé text is extracted (spaCy, PyMuPDF), skills normalized against a seed dataset, then jobs scored by an <strong>explainable hybrid of three signals</strong> — TF-IDF text similarity, skill-graph proximity (networkx), and market demand — each score exposing its component breakdown. A roadmap generator prioritizes the highest-impact missing skills.</p></div>
+              <div class="detail-block"><span class="k">Honest note</span><p>The scoring is intentionally lightweight and rule-based rather than fully semantic — a deliberate MVP foundation. The frontend and FastAPI backend are deployed publicly; the production stack uses Vercel, Render, and Neon PostgreSQL.</p></div>
             </div>
             <div>
               <div class="ledger">
@@ -465,61 +480,51 @@
                 </ul>
                 <div class="lg-h built">Deployment</div>
                 <ul>
-                  <li class="done"><span class="m">✓</span>Public frontend deployed on Vercel</li>
-                  <li class="done"><span class="m">✓</span>FastAPI backend deployed on Render</li>
-                  <li class="done"><span class="m">✓</span>PostgreSQL hosted on Neon</li>
+                  <li class="done"><span class="m">✓</span>Public frontend on Vercel · FastAPI backend on Render · PostgreSQL on Neon</li>
                 </ul>
-                <div class="lg-h todo">Future improvements</div>
-                <ul>
-                  <li class="pend"><span class="m">○</span>Fully semantic / graph-driven scoring</li>
-                </ul>
+                <div class="lg-h todo">Future</div>
+                <ul><li class="pend"><span class="m">○</span>Fully semantic / graph-driven scoring</li></ul>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
-                <div class="chips"><span class="chip">FastAPI</span><span class="chip">Python</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span><span class="chip">spaCy</span><span class="chip">PyMuPDF</span><span class="chip">scikit-learn</span><span class="chip">networkx</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Zustand</span><span class="chip">Docker</span></div>
+                <div class="chips"><span class="chip">FastAPI</span><span class="chip">Python</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span><span class="chip">PostgreSQL</span><span class="chip">JWT</span><span class="chip">spaCy</span><span class="chip">PyMuPDF</span><span class="chip">scikit-learn</span><span class="chip">networkx</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Docker</span></div>
               </div>
               <div class="detail-links">
-                <a class="dlink" href="https://career-lens-rho-dusky.vercel.app" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> Live Demo</a>
-                <a class="dlink" href="https://career-lens-api-21u5.onrender.com" target="_blank" rel="noopener"><span aria-hidden="true">↗</span> API</a>
-                <a class="dlink" href="https://github.com/Charan666-one/CareerLens" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
+                <a class="dlink" href="https://career-lens-rho-dusky.vercel.app" target="_blank" rel="noopener">↗ Live Demo</a>
+                <a class="dlink sec" href="https://career-lens-api-21u5.onrender.com" target="_blank" rel="noopener">↗ API</a>
+                <a class="dlink sec" href="https://github.com/Charan666-one/CareerLens" target="_blank" rel="noopener">Repository</a>
               </div>
-              <p class="note">Deployed: Vercel frontend · Render API · Neon PostgreSQL.</p>
+              <p class="note">Deployed: Vercel frontend · Render API · Neon PostgreSQL. An IEEE conference paper on its explainable graph-based scoring is in preparation.</p>
             </div>
           </div>
         </div></div></div>
       </article>
 
-      <!-- 006 WAVEX / DECISIONOS -->
+      <!-- 006 WAVEX -->
       <article class="entry rv" data-flag="flagship" data-status="progress" data-cat="ai ml fullstack systems">
         <button class="entry-head" aria-expanded="false" aria-controls="d-wavex">
           <span class="entry-num">006</span>
           <span class="entry-main">
-            <span class="entry-title">WaveX <span class="muted" style="font-weight:400">/ DecisionOS</span></span>
+            <span class="entry-title">WaveX <span class="muted">/ DecisionOS</span></span>
             <span class="entry-pos">Multi-agent decision intelligence for startup founders — transparent, cited recommendations with an auditable decision trail. Built at AI&nbsp;BUILD&nbsp;2026.</span>
             <span class="entry-tech">Python · FastAPI · Multi-agent · RAG · React · Groq</span>
           </span>
-          <span class="entry-right">
-            <span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="entry-detail" id="d-wavex"><div class="detail-inner"><div class="detail-body">
           <div class="detail-grid">
             <div>
-              <div class="detail-block"><span class="k">The problem</span><p>Founders make high-stakes calls on thin, scattered context. WaveX turns a question like "should we hire five senior engineers this quarter given our budget?" into a reasoned, <strong style="color:var(--ink)">cited</strong> recommendation — and remembers what you decided last time.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>A planner selects only the relevant specialist agents; their analyses cite your uploaded documents and local knowledge bases; a consensus card proposes a decision you can reject. Reject one and ask again, and a <strong style="color:var(--ink)">Decision Memory</strong> makes the judge explicitly re-evaluate the earlier call. Every decision lands in an audited <strong style="color:var(--ink)">Decision Ledger</strong>.</p></div>
+              <div class="detail-block"><span class="k">The problem</span><p>Founders make high-stakes calls on thin, scattered context. WaveX turns a question like "should we hire five senior engineers this quarter given our budget?" into a reasoned, <strong>cited</strong> recommendation — and remembers what you decided last time.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>A planner selects only the relevant specialist agents; their analyses cite your uploaded documents and local knowledge bases; a consensus card proposes a decision you can reject. Reject one and ask again, and a <strong>Decision Memory</strong> makes the judge explicitly re-evaluate the earlier call. Every decision lands in an audited <strong>Decision Ledger</strong>.</p></div>
               <div class="detail-block"><span class="k">Honest scope</span><p>Runs end-to-end locally with a full demo flow; not yet publicly deployed. Built as a hackathon project and still evolving.</p></div>
             </div>
             <div>
-              <div class="arch">
-                <div class="arch-h">Decision pipeline</div>
+              <div class="arch"><div class="arch-h">Decision pipeline</div>
                 <div class="flow"><b>Question</b><span class="fa">→</span><b>Planner</b><span class="fa">→</span><b>Specialist agents</b><span class="fa">→</span><b>Cited analysis</b><span class="fa">→</span><b>Consensus</b><span class="fa">→</span><b>Decision ledger</b></div>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
                 <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Multi-agent</span><span class="chip">RAG</span><span class="chip">Groq</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">Document indexing</span></div>
               </div>
-              <div class="detail-links">
-                <a class="dlink sec" href="https://github.com/Charan666-one/Wavex_FOR_STARTUPS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
-              </div>
+              <div class="detail-links"><a class="dlink sec" href="https://github.com/Charan666-one/Wavex_FOR_STARTUPS" target="_blank" rel="noopener">Repository</a></div>
               <p class="note">Built at AI&nbsp;BUILD&nbsp;2026.</p>
             </div>
           </div>
@@ -535,10 +540,7 @@
             <span class="entry-pos">Random-forest wildfire &amp; smoke-risk prediction — taken out of the notebook and into a real serving architecture.</span>
             <span class="entry-tech">Scikit-learn · Random Forest · FastAPI · React · Recharts</span>
           </span>
-          <span class="entry-right">
-            <span class="status shipped"><span class="sd" aria-hidden="true"></span>Shipped</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status shipped"><span class="sd"></span>Shipped</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="detail-links entry-quick-links" aria-label="Forest Fire project links">
           <a class="dlink" href="https://ai-forest-fire-smoke-detection-1.onrender.com/" target="_blank" rel="noopener">↗ Live Demo</a>
@@ -547,20 +549,19 @@
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Predict forest-fire and smoke risk from environmental factors — and make it usable, not just a model sitting in a notebook.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>A full tabular-ML pipeline on a CSV dataset of environmental factors: cleaning, feature engineering, and EDA → a <strong style="color:var(--ink)">Random Forest classifier</strong> → evaluation with a confusion matrix, ROC curve, heatmap, and accuracy score → serialization to a <code>.pkl</code> artifact → served over a FastAPI (Uvicorn + Pydantic) inference endpoint → consumed by a React + Vite + TypeScript + Tailwind dashboard with Recharts risk visualizations.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>A full tabular-ML pipeline on a CSV dataset of environmental factors: cleaning, feature engineering, and EDA → a <strong>Random Forest classifier</strong> → evaluation with a confusion matrix, ROC curve, heatmap, and accuracy score → serialization to a <code>.pkl</code> artifact → served over a FastAPI (Uvicorn + Pydantic) inference endpoint → consumed by a React + Vite + TypeScript + Tailwind dashboard with Recharts risk visualizations.</p></div>
               <div class="detail-block"><span class="k">Why it's the cleanest story I have</span><p>The point wasn't the model — it was taking a model out of the notebook and putting it behind a real API with a real frontend. This is the tightest end-to-end path from raw data to a served, visualized prediction in my set.</p></div>
             </div>
             <div>
-              <div class="arch">
-                <div class="arch-h">End-to-end pipeline</div>
+              <div class="arch"><div class="arch-h">End-to-end pipeline</div>
                 <div class="flow"><b>CSV</b><span class="fa">→</span><b>Clean / EDA</b><span class="fa">→</span><b>Random Forest</b><span class="fa">→</span><b>Evaluate</b><span class="fa">→</span><b>.pkl</b><span class="fa">→</span><b>FastAPI</b><span class="fa">→</span><b>React dashboard</b></div>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
                 <div class="chips"><span class="chip">Python</span><span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">FastAPI</span><span class="chip">Uvicorn</span><span class="chip">Pydantic</span><span class="chip">React</span><span class="chip">Vite</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Recharts</span></div>
               </div>
               <div class="detail-links">
-                <a class="dlink" href="https://ai-forest-fire-smoke-detection-1.onrender.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live demo</a>
-                <a class="dlink sec" href="https://github.com/Charan666-one/AI-Forest-Fire-Smoke-Detection" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
+                <a class="dlink" href="https://ai-forest-fire-smoke-detection-1.onrender.com/" target="_blank" rel="noopener">↗ Live demo</a>
+                <a class="dlink sec" href="https://github.com/Charan666-one/AI-Forest-Fire-Smoke-Detection" target="_blank" rel="noopener">Repository</a>
               </div>
             </div>
           </div>
@@ -576,21 +577,17 @@
             <span class="entry-pos">A modular developer operating system — one engine where every capability is a replaceable tool. Designed to extend from software toward physical systems.</span>
             <span class="entry-tech">Python · Multi-agent · Planner / Executor · Ollama · Modular core</span>
           </span>
-          <span class="entry-right">
-            <span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="entry-detail" id="d-origami"><div class="detail-inner"><div class="detail-body">
           <div class="detail-grid">
             <div>
-              <div class="detail-block"><span class="k">The thesis</span><p>Capabilities shouldn't be trapped inside one monolithic AI. ORIGAMI is built around a single idea: <strong style="color:var(--ink)">every feature reduces to the same primitive</strong> — a goal in plain English goes to a planner, which picks tools from a registry, which an executor runs, with memory and context in the loop. So you don't build a hundred features; you build one engine, and every capability is a tool or workflow plugged into an unchanged core. Add a capability = add one file; never touch <code>core/</code>.</p></div>
-              <div class="detail-block"><span class="k">Why modular</span><p>Get that one property right and the system grows for years; get it wrong — a growing <code>if command == …</code> ladder — and it rots in months. The whole project optimizes for replaceable, extensible, independently-evolvable parts: separation of concerns, adapters over integrations, and platform abstraction underneath.</p></div>
+              <div class="detail-block"><span class="k">The thesis</span><p>Capabilities shouldn't be trapped inside one monolithic AI. ORIGAMI is built around a single idea: <strong>every feature reduces to the same primitive</strong> — a goal in plain English goes to a planner, which picks tools from a registry, which an executor runs, with memory and context in the loop. So you don't build a hundred features; you build one engine, and every capability is a tool or workflow plugged into an unchanged core.</p></div>
+              <div class="detail-block"><span class="k">Why modular</span><p>Get that one property right and the system grows for years; get it wrong — a growing <code>if command == …</code> ladder — and it rots in months. The whole project optimizes for replaceable, extensible, independently-evolvable parts.</p></div>
               <div class="detail-block"><span class="k">Direction</span><p>The architecture is deliberately shaped so new surfaces and agents — and, further out, navigation and physical/robotics adapters — can be added without rewriting the core. That robotics direction is early design, not a built robot.</p></div>
             </div>
             <div>
-              <div class="arch">
-                <div class="arch-h">Eight-module architecture</div>
+              <div class="arch"><div class="arch-h">Eight-module architecture</div>
                 <div class="layer"><span class="lnum">01</span><span class="lname">Interfaces<small>CLI · API surfaces (later: dashboard, voice)</small></span></div>
                 <div class="layer"><span class="lnum">02</span><span class="lname">Core<small>planner · executor · memory · context · router</small></span></div>
                 <div class="layer"><span class="lnum">03</span><span class="lname">Agents<small>developer · research · task-planner · conversation</small></span></div>
@@ -599,21 +596,6 @@
                 <div class="layer"><span class="lnum">06</span><span class="lname">Adapters<small>terminal · tools · external services</small></span></div>
                 <div class="layer"><span class="lnum">07</span><span class="lname">Platforms<small>platform abstraction</small></span></div>
                 <div class="layer"><span class="lnum">08</span><span class="lname">Storage<small>persistence</small></span></div>
-              </div>
-              <div class="ledger" style="margin-top:1.3rem">
-                <div class="lg-h built">In place</div>
-                <ul>
-                  <li class="done"><span class="m">✓</span>Eight-module codebase &amp; a plain-English goal → planner → tools → executor loop</li>
-                  <li class="done"><span class="m">✓</span>Multi-agent scaffolding (developer, research, task-planner, conversation)</li>
-                  <li class="done"><span class="m">✓</span>Terminal adapter/executor; reasoning / memory / navigation engine configs</li>
-                  <li class="done"><span class="m">✓</span>Local-model routing (Ollama) design; CI test workflow</li>
-                </ul>
-                <div class="lg-h todo">Designed, not yet built</div>
-                <ul>
-                  <li class="pend"><span class="m">○</span>Mature tool registry &amp; broad skill coverage</li>
-                  <li class="pend"><span class="m">○</span>Dashboard / voice / mobile surfaces</li>
-                  <li class="pend"><span class="m">○</span>Robotics / navigation integration</li>
-                </ul>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
                 <div class="chips"><span class="chip">Python</span><span class="chip">Multi-agent</span><span class="chip">Planner / Executor</span><span class="chip">Ollama (local LLM)</span><span class="chip">Modular architecture</span><span class="chip">CLI</span><span class="chip">pytest / CI</span></div>
@@ -633,17 +615,14 @@
             <span class="entry-pos">Sports-medicine &amp; athlete-health dashboard for anti-doping monitoring — built as an application-layer system.</span>
             <span class="entry-tech">React · TypeScript · Node.js · Express · Prisma · SQLite · JWT</span>
           </span>
-          <span class="entry-right">
-            <span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span>
-            <span class="entry-arrow" aria-hidden="true">→</span>
-          </span>
+          <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
         <div class="entry-detail" id="d-nexus"><div class="detail-inner"><div class="detail-body">
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Anti-doping and athlete-health monitoring needs a real application around it — dashboards, an auth model, and a data layer — before any modelling is worth attaching.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>The real work here is the <strong style="color:var(--ink)">application layer</strong>: React + TypeScript + Vite dashboards with Radix UI and Recharts, a Node.js + Express REST API, a Prisma + SQLite data layer, and JWT-based auth.</p></div>
-              <div class="detail-block"><span class="k">Honest scope</span><p>This is early — a small number of commits on top of a scaffold. Earlier concepts for OCR ingestion, anomaly detection, and live streaming are <strong style="color:var(--ink)">not built</strong>, so I don't claim them here. This entry describes the application layer only, and merges two related repositories (an athlete-analysis frontend and the sports-medicine platform) into one honest project.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>The real work here is the <strong>application layer</strong>: React + TypeScript + Vite dashboards with Radix UI and Recharts, a Node.js + Express REST API, a Prisma + SQLite data layer, and JWT-based auth.</p></div>
+              <div class="detail-block"><span class="k">Honest scope</span><p>This is early — a small number of commits on top of a scaffold. Earlier concepts for OCR ingestion, anomaly detection, and live streaming are <strong>not built</strong>, so I don't claim them here. This entry describes the application layer only, and merges two related repositories into one honest project.</p></div>
             </div>
             <div>
               <div class="detail-block"><span class="k">Tech</span>
@@ -656,396 +635,270 @@
       </article>
 
     </div><!-- /index -->
+  </div>
+</section>
 
-    <!-- ===== MORE SYSTEMS ===== -->
-    <p class="label muted rv" style="margin:3.4rem 0 0">Shipped &amp; in-progress systems</p>
+<!-- ============================ CH.05 UNDER THE HOOD ============================ -->
+<section id="systems" class="section">
+  <div class="wrap">
+    <div class="chead rv">
+      <div class="ctag"><span class="n">CH.05</span><span class="l"></span><span class="t">Under the Hood</span></div>
+      <h2 class="h-sec">How the systems <span class="serif">are built.</span></h2>
+      <p class="sub">Real architectures from the projects above — not decorative diagrams. Each pipeline below is drawn from an actual implementation.</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-card rv">
+        <h3>Knowledge-graph pipeline <span class="proj">CodeLens AI</span></h3>
+        <p>A repository is parsed by tree-sitter, its calls and imports resolved, git history folded in — one graph you can walk, with blast radius drawn on it.</p>
+        <svg class="lab-svg" viewBox="0 0 320 150" role="img" aria-label="CodeLens pipeline: repository to tree-sitter to graph to blast radius to map">
+          <line class="edge" x1="42" y1="40" x2="42" y2="78"/><line class="edge" x1="42" y1="78" x2="140" y2="78"/>
+          <line class="edge lead" x1="160" y1="40" x2="160" y2="110"/><line class="edge" x1="180" y1="78" x2="270" y2="78"/>
+          <line class="edge" x1="160" y1="110" x2="270" y2="110"/>
+          <circle class="node" cx="42" cy="30" r="10"/><circle class="node" cx="160" cy="30" r="10"/>
+          <circle class="node on" cx="160" cy="78" r="12"/><circle class="node" cx="280" cy="78" r="10"/>
+          <circle class="node on" cx="280" cy="110" r="10"/>
+          <text x="42" y="16" text-anchor="middle">repo</text>
+          <text x="160" y="16" text-anchor="middle">tree-sitter</text>
+          <text x="160" y="82" text-anchor="middle" fill="#F5F3EE">graph</text>
+          <text x="280" y="62" text-anchor="middle">map</text>
+          <text x="280" y="130" text-anchor="middle">blast&#160;radius</text>
+        </svg>
+      </div>
+
+      <div class="lab-card rv d1">
+        <h3>Self-verifying defense <span class="proj">RedBlue</span></h3>
+        <p>The LLM is never the authority. A deterministic engine detects the attack, picks the cheapest fix, then re-attacks the live agent to prove the path is severed.</p>
+        <svg class="lab-svg" viewBox="0 0 320 150" role="img" aria-label="RedBlue loop: detect, defend, re-attack, verify">
+          <line class="edge" x1="40" y1="50" x2="130" y2="50"/><line class="edge" x1="130" y1="50" x2="220" y2="50"/>
+          <line class="edge lead" x1="220" y1="50" x2="220" y2="100"/><line class="edge lead" x1="220" y1="100" x2="130" y2="100"/>
+          <line class="edge dash" x1="130" y1="100" x2="130" y2="62"/>
+          <circle class="node" cx="40" cy="50" r="10"/><circle class="node" cx="130" cy="50" r="12"/>
+          <circle class="node on" cx="220" cy="50" r="12"/><circle class="node on" cx="130" cy="100" r="11"/>
+          <text x="40" y="34" text-anchor="middle">detect</text>
+          <text x="130" y="34" text-anchor="middle">defend</text>
+          <text x="236" y="46" text-anchor="start">re-attack</text>
+          <text x="130" y="122" text-anchor="middle" fill="#F5F3EE">verify</text>
+        </svg>
+      </div>
+
+      <div class="lab-card rv d2">
+        <h3>Suggestion, not mutation <span class="proj">DISCLOSURE</span></h3>
+        <p>Local ML ranks from your history; the suggestion is surfaced; nothing is written until you accept. Every AI feature has a manual path that does the same job.</p>
+        <svg class="lab-svg" viewBox="0 0 320 150" role="img" aria-label="DISCLOSURE flow: history to local ML to suggestion to accept to saved">
+          <line class="edge" x1="34" y1="70" x2="110" y2="70"/><line class="edge" x1="130" y1="70" x2="190" y2="70"/>
+          <line class="edge lead" x1="210" y1="70" x2="286" y2="70"/>
+          <circle class="node" cx="34" cy="70" r="10"/><circle class="node on" cx="120" cy="70" r="12"/>
+          <circle class="node" cx="200" cy="70" r="11"/><circle class="node on" cx="286" cy="70" r="10"/>
+          <text x="34" y="54" text-anchor="middle">history</text>
+          <text x="120" y="54" text-anchor="middle">local&#160;ML</text>
+          <text x="200" y="54" text-anchor="middle">suggest</text>
+          <text x="286" y="54" text-anchor="middle" fill="#F5F3EE">accept</text>
+          <text x="160" y="100" text-anchor="middle" fill="#45D6A0">you decide → saved</text>
+        </svg>
+      </div>
+
+      <div class="lab-card rv d3">
+        <h3>Graceful degradation <span class="proj">SUSTAINA</span></h3>
+        <p>Designed to never hard-fail: no LLM key returns retrieved evidence; no vector DB falls back to a file store; no embeddings model uses a hashing embedder.</p>
+        <svg class="lab-svg" viewBox="0 0 320 150" role="img" aria-label="SUSTAINA fallbacks from full stack down to python plus postgres">
+          <line class="edge" x1="60" y1="40" x2="60" y2="72"/><line class="edge dash" x1="60" y1="72" x2="60" y2="104"/>
+          <line class="edge" x1="160" y1="40" x2="160" y2="72"/><line class="edge dash" x1="160" y1="72" x2="160" y2="104"/>
+          <line class="edge" x1="260" y1="40" x2="260" y2="72"/><line class="edge dash" x1="260" y1="72" x2="260" y2="104"/>
+          <circle class="node on" cx="60" cy="34" r="9"/><circle class="node" cx="60" cy="110" r="9"/>
+          <circle class="node on" cx="160" cy="34" r="9"/><circle class="node" cx="160" cy="110" r="9"/>
+          <circle class="node on" cx="260" cy="34" r="9"/><circle class="node" cx="260" cy="110" r="9"/>
+          <text x="60" y="20" text-anchor="middle">LLM</text><text x="60" y="132" text-anchor="middle">evidence</text>
+          <text x="160" y="20" text-anchor="middle">vector&#160;db</text><text x="160" y="132" text-anchor="middle">file&#160;store</text>
+          <text x="260" y="20" text-anchor="middle">embeddings</text><text x="260" y="132" text-anchor="middle">hashing</text>
+        </svg>
+      </div>
+    </div>
+
+    <p class="lbl-sm rv" style="margin:2.6rem 0 0">Engineering signals — each backed by a shipped project</p>
+    <div class="signals">
+      <span class="signal rv"><span class="ck">✓</span>Shipped an ML system end-to-end</span>
+      <span class="signal rv"><span class="ck">✓</span>REST APIs (FastAPI, Express)</span>
+      <span class="signal rv"><span class="ck">✓</span>Relational schemas &amp; migrations</span>
+      <span class="signal rv"><span class="ck">✓</span>JWT authentication</span>
+      <span class="signal rv"><span class="ck">✓</span>RAG retrieval pipeline</span>
+      <span class="signal rv"><span class="ck">✓</span>AI-agent systems</span>
+    </div>
+
+    <!-- stack -->
+    <p class="lbl-sm rv" style="margin:3.2rem 0 0">The toolkit — grouped by layer</p>
+    <div class="skills-grid rv">
+      <div class="skgroup"><h3>Languages</h3><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">C</span><span class="chip">C++</span></div></div>
+      <div class="skgroup"><h3>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Radix UI</span><span class="chip">HTML</span><span class="chip">CSS</span></div></div>
+      <div class="skgroup"><h3>Backend</h3><div class="chips"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">REST</span><span class="chip">JWT</span><span class="chip">Celery</span></div></div>
+      <div class="skgroup"><h3>Databases</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Neon</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">MySQL</span><span class="chip">Prisma</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span></div></div>
+      <div class="skgroup"><h3>AI / ML</h3><div class="chips"><span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">spaCy</span><span class="chip">networkx</span><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">AI agents</span><span class="chip">Knowledge graphs</span></div></div>
+      <div class="skgroup"><h3>Infra &amp; Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Vercel</span><span class="chip">Render</span><span class="chip">Railway</span><span class="chip">Ollama</span><span class="chip">Groq</span><span class="chip">LM Studio</span><span class="chip">Jupyter</span></div></div>
+    </div>
+    <!-- fundamentals, compact -->
+    <p class="lbl-sm rv" style="margin:3.2rem 0 0">The theory underneath — in parallel with the building</p>
+    <div class="chips rv" style="max-width:900px">
+      <span class="chip">GATE CS 2027 · prep</span><span class="chip">DSA in Java</span><span class="chip">DBMS</span><span class="chip">Operating Systems</span>
+      <span class="chip">SQL · PL/SQL</span><span class="chip">ML foundations</span><span class="chip">System design</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CH.06 EXPERIMENTS ============================ -->
+<section id="experiments" class="section alt">
+  <div class="wrap">
+    <div class="chead rv">
+      <div class="ctag"><span class="n">CH.06</span><span class="l"></span><span class="t">Experiments &amp; Exploration</span></div>
+      <h2 class="h-sec">Breadth, <span class="serif">and the edges.</span></h2>
+      <p class="sub">Smaller builds, prototypes and hackathon work — tagged honestly, so a prototype never reads like a finished product.</p>
+    </div>
+
+    <p class="lbl-sm rv">Shipped &amp; in-progress systems</p>
     <div class="card-grid" id="more">
       <article class="scard rv" data-status="shipped" data-cat="fullstack">
-        <div class="scard-top"><h3>Shortify</h3><span class="status shipped"><span class="sd" aria-hidden="true"></span>Shipped</span></div>
-        <p class="pos">A FastAPI URL shortener: shortening, redirect resolution, click tracking, optional custom short codes, and CORS handling. Built deliberately as a fundamentals exercise — REST design, schema modeling, and front-end/back-end integration.</p>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite</span><span class="chip">Uvicorn</span><span class="chip">JS (Fetch)</span></div>
-        <div class="scard-links">
-          <a href="https://github.com/Charan666-one/shortify" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
-        </div>
+        <div class="scard-top"><h3>Shortify</h3><span class="status shipped"><span class="sd"></span>Shipped</span></div>
+        <p class="pos">A FastAPI URL shortener: shortening, redirect resolution, click tracking, optional custom codes and CORS — built deliberately as a fundamentals exercise in REST design and schema modeling.</p>
+        <div class="chips"><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">SQLite</span><span class="chip">Uvicorn</span></div>
+        <div class="scard-links"><a href="https://github.com/Charan666-one/shortify" target="_blank" rel="noopener">↗ Repository</a></div>
       </article>
-
       <article class="scard rv d1" data-status="progress" data-cat="ai">
-        <div class="scard-top"><h3>Fraud Detection Agent</h3><span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span></div>
-        <p class="pos">An AI-assisted audit tool that analyzes structured spending data, flags potentially risky transactions, and explains why each one needs attention — helping auditors prioritize reviews rather than just reading dashboards. Built at the Gemini Agentathon.</p>
-        <div class="chips"><span class="chip">AI agents</span><span class="chip">Gemini</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span></div>
-        <div class="scard-links">
-          <a href="https://github.com/Charan666-one/agentathon-project" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>Repository</a>
-        </div>
+        <div class="scard-top"><h3>Fraud Detection Agent</h3><span class="status progress"><span class="sd"></span>In progress</span></div>
+        <p class="pos">An AI-assisted audit tool that analyzes structured spending data, flags risky transactions, and explains why each needs attention — helping auditors prioritize. Built at the Gemini Agentathon.</p>
+        <div class="chips"><span class="chip">AI agents</span><span class="chip">Gemini</span><span class="chip">React</span><span class="chip">TypeScript</span></div>
+        <div class="scard-links"><a href="https://github.com/Charan666-one/agentathon-project" target="_blank" rel="noopener">↗ Repository</a></div>
       </article>
-
       <article class="scard rv d2" data-status="progress" data-cat="fullstack">
-        <div class="scard-top"><h3>SpotIt</h3><span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span></div>
-        <p class="pos">A civic-issue reporting platform for potholes, broken streetlights, water leaks, and public-infrastructure problems — turning citizen reports into structured, trackable issue management.</p>
-        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Cloudinary</span><span class="chip">Vercel</span></div>
+        <div class="scard-top"><h3>SpotIt</h3><span class="status progress"><span class="sd"></span>In progress</span></div>
+        <p class="pos">A civic-issue reporting platform for potholes, broken streetlights, water leaks and infrastructure problems — turning citizen reports into structured, trackable issue management.</p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Cloudinary</span></div>
       </article>
-
       <article class="scard rv" data-status="progress" data-cat="ai systems">
-        <div class="scard-top"><h3>GRIND</h3><span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span></div>
-        <p class="pos">A local-first productivity &amp; routine agent — SQLite-backed task and schedule management with state-machine task execution, occurrence tracking, and daily planning and logging. Built on a tested backend foundation.</p>
+        <div class="scard-top"><h3>GRIND</h3><span class="status progress"><span class="sd"></span>In progress</span></div>
+        <p class="pos">A local-first productivity &amp; routine agent — SQLite-backed task and schedule management with state-machine task execution, occurrence tracking, and daily planning and logging.</p>
         <div class="chips"><span class="chip">Python</span><span class="chip">SQLite</span><span class="chip">State machine</span><span class="chip">Local-first</span></div>
       </article>
-
       <article class="scard rv" data-status="progress" data-cat="ai">
-        <div class="scard-top"><h3>Sakha</h3><span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span></div>
+        <div class="scard-top"><h3>Sakha</h3><span class="status progress"><span class="sd"></span>In progress</span></div>
         <p class="pos">A conversational AI companion running a local LLM via Ollama (Qwen), with persistent rules and reminders that carry across sessions.</p>
         <div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Qwen</span><span class="chip">Local LLM</span></div>
       </article>
-
       <article class="scard rv" data-status="progress" data-cat="ai ml">
-        <div class="scard-top"><h3>OVA</h3><span class="status progress"><span class="sd" aria-hidden="true"></span>In progress</span></div>
+        <div class="scard-top"><h3>OVA</h3><span class="status progress"><span class="sd"></span>In progress</span></div>
         <p class="pos">An AI-powered annotation assistant — Label&nbsp;Studio integration with SAM and Grounding&nbsp;DINO computer-vision workflows to automate image labeling.</p>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Label Studio</span><span class="chip">SAM</span><span class="chip">Grounding DINO</span><span class="chip">Computer vision</span></div>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Label Studio</span><span class="chip">SAM</span><span class="chip">Grounding DINO</span></div>
       </article>
-
       <article class="scard rv d3" data-status="shipped" data-cat="iot">
-        <div class="scard-top"><h3>ADELS</h3><span class="status shipped"><span class="sd" aria-hidden="true"></span>Shipped</span></div>
-        <p class="pos">Alcohol Detection &amp; Engine-Lock System — an IoT vehicle-safety build: an MQ-3 alcohol sensor with an Arduino that locks the engine on detection. The one hardware project in the set, included for stack breadth.</p>
+        <div class="scard-top"><h3>ADELS</h3><span class="status shipped"><span class="sd"></span>Shipped</span></div>
+        <p class="pos">Alcohol Detection &amp; Engine-Lock System — an IoT vehicle-safety build: an MQ-3 alcohol sensor with an Arduino that locks the engine on detection. The one hardware project in the set.</p>
         <div class="chips"><span class="chip">Arduino</span><span class="chip">MQ-3 sensor</span><span class="chip">Embedded C</span><span class="chip">IoT</span></div>
       </article>
     </div>
 
-    <!-- ===== CONCEPTS ===== -->
-    <p class="label muted rv" style="margin:3.4rem 0 0">Concepts &amp; explorations</p>
-    <div class="card-grid" id="concepts">
-      <article class="scard dim rv" data-status="concept" data-cat="ai systems">
-        <div class="scard-top"><h3>LIFEOS</h3><span class="status concept"><span class="sd" aria-hidden="true"></span>Concept</span></div>
-        <p class="pos">A local-first personal context &amp; memory system — organizing scattered personal information (PDFs, notes, GitHub, email, screenshots, coursework) into retrievable context. Explores hybrid search, knowledge graphs, entity/relationship extraction, temporal reasoning, and recall/precision evaluation, with a privacy-first local architecture. Exploratory concept — not started.</p>
-        <div class="chips"><span class="chip">Hybrid search</span><span class="chip">Knowledge graphs</span><span class="chip">Entity extraction</span><span class="chip">Local-first</span></div>
-      </article>
-
-      <article class="scard dim rv d1" data-status="concept" data-cat="ai">
-        <div class="scard-top"><h3>Authenticity Validator</h3><span class="status concept"><span class="sd" aria-hidden="true"></span>Concept</span></div>
-        <p class="pos">Academic authenticity verification for Smart India Hackathon problem SIH25029 — AI-generated-content detection, citation verification, tamper-resistant reporting, and QR-based verification. Concept &amp; system-design stage.</p>
-        <div class="chips"><span class="chip">SIH25029</span><span class="chip">AIGC detection</span><span class="chip">System design</span></div>
-      </article>
-
-      <article class="scard dim rv d2" data-status="concept" data-cat="ml ai">
-        <div class="scard-top"><h3>AstraGuard</h3><span class="status concept"><span class="sd" aria-hidden="true"></span>Concept</span></div>
-        <p class="pos">AI environmental intelligence for an ISRO-related hackathon — air-quality monitoring, early warnings, and environmental analysis. Concept stage.</p>
-        <div class="chips"><span class="chip">Environmental AI</span><span class="chip">Air quality</span><span class="chip">Early warning</span></div>
-      </article>
+    <p class="lbl-sm rv" style="margin:3.2rem 0 0">Hackathons &amp; competitions — stated plainly</p>
+    <div class="hack-list rv">
+      <div class="hack"><div class="hname">Gemini Agentathon</div><div class="hformat">36-hour</div><div class="hwork">AI agents &amp; agent-based development → Fraud Detection Agent</div><div class="houtcome">Participated</div></div>
+      <div class="hack"><div class="hname">Smart India Hackathon</div><div class="hformat">SIH25029</div><div class="hwork">Authenticity Validator for Academia — AIGC detection</div><div class="houtcome">Participated</div></div>
+      <div class="hack"><div class="hname">ISRO Hackathon</div><div class="hformat">Contest</div><div class="hwork">AstraGuard — AI environmental intelligence</div><div class="houtcome">Participated</div></div>
+      <div class="hack"><div class="hname">VYNEDAM Talent Hunt 2K26</div><div class="hformat">36-hour</div><div class="hwork">Team hackathon entry</div><div class="houtcome">Participated</div></div>
+      <div class="hack"><div class="hname">Amazon ML Summer School 2026</div><div class="hformat">Selection test</div><div class="hwork">ML &amp; coding assessment</div><div class="houtcome">Registered</div></div>
+      <div class="hack"><div class="hname">Google Big Code</div><div class="hformat">Contest</div><div class="hwork">Coding contest</div><div class="houtcome">Participated</div></div>
+      <div class="hack"><div class="hname">AI BUILD 2026</div><div class="hformat">Hackathon</div><div class="hwork">WaveX / DecisionOS — multi-agent decision intelligence</div><div class="houtcome">Participated</div></div>
+      <div class="hack"><div class="hname">HackXtreme</div><div class="hformat">Hackathon</div><div class="hwork">Team hackathon build</div><div class="houtcome">Participated</div></div>
     </div>
   </div>
 </section>
 
-<!-- ============================ SYSTEMS I'VE BUILT ============================ -->
-<section id="systems" class="section">
-  <div class="wrap">
-    <span class="label rv">03 — Systems I've Built</span>
-    <h2 class="h-sec rv">Breadth, mapped by system type.</h2>
-    <p class="sub rv d1">Not a skill cloud — the actual kinds of systems I've built or am building, and which projects belong to each. Only verified relationships are listed.</p>
-
-    <div class="taxo">
-      <div class="taxo-col rv">
-        <h3><span class="ic" aria-hidden="true">◇</span>AI Systems</h3>
-        <ul>
-          <li><span class="tdot"></span>CodeLens AI <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>ORIGAMI <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>Fraud Detection Agent <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>CareerLens <em>deployed</em></li>
-          <li><span class="tdot"></span>WaveX / DecisionOS <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>DISCLOSURE <em>deployed</em></li>
-        </ul>
-      </div>
-      <div class="taxo-col rv d1">
-        <h3><span class="ic" aria-hidden="true">◇</span>ML Systems</h3>
-        <ul>
-          <li><span class="tdot"></span>Forest Fire Detection <em>shipped</em></li>
-          <li><span class="tdot"></span>CareerLens <em>shipped</em></li>
-          <li><span class="tdot"></span>SUSTAINA <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>DISCLOSURE <em>deployed</em></li>
-        </ul>
-      </div>
-      <div class="taxo-col rv d2">
-        <h3><span class="ic" aria-hidden="true">◇</span>Full-Stack Systems</h3>
-        <ul>
-          <li><span class="tdot"></span>SUSTAINA <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>CareerLens <em>shipped</em></li>
-          <li><span class="tdot"></span>Nexus Pro <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>SpotIt <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>Shortify <em>shipped</em></li>
-          <li><span class="tdot"></span>DISCLOSURE <em>deployed</em></li>
-          <li><span class="tdot"></span>WaveX / DecisionOS <em>in&nbsp;prog</em></li>
-        </ul>
-      </div>
-      <div class="taxo-col rv d3">
-        <h3><span class="ic" aria-hidden="true">◇</span>IoT / Embedded</h3>
-        <ul>
-          <li><span class="tdot"></span>ADELS <em>shipped</em></li>
-        </ul>
-      </div>
-      <div class="taxo-col rv d4">
-        <h3><span class="ic" aria-hidden="true">◇</span>Architecture / Research</h3>
-        <ul>
-          <li><span class="tdot"></span>ORIGAMI <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>CodeLens AI <em>in&nbsp;prog</em></li>
-          <li><span class="tdot"></span>SUSTAINA <em>in&nbsp;prog</em></li>
-        </ul>
-      </div>
-    </div>
-
-    <p class="label muted rv" style="margin:3rem 0 0">Engineering signals — each backed by a project or learning record</p>
-    <div class="signals">
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Built &amp; shipped an ML system end-to-end</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Built REST APIs (FastAPI, Express)</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Designed relational schemas &amp; migrations</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Implemented JWT authentication</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Built a RAG retrieval pipeline</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Designed modular, plugin-based architecture</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Worked with ASTs &amp; dependency graphs</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Built AI-agent systems</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Shipped a hardware / IoT system</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Wrote automated tests</span>
-      <span class="signal rv"><span class="ck" aria-hidden="true">✓</span>Practicing DSA in Java · core CS · GATE CS 2027</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ HACKATHONS ============================ -->
-<section id="hackathons" class="section">
-  <div class="wrap">
-    <span class="label rv">04 — Hackathons &amp; Competitions</span>
-    <h2 class="h-sec rv">Competition work.</h2>
-    <p class="sub rv d1">Entries and registrations, stated plainly. Outcome reads <em>participated</em> or <em>registered</em> — I haven't won anything yet.</p>
-
-    <div class="hack-list rv d1">
-      <div class="hack">
-        <div class="hname">Gemini Agentathon</div>
-        <div class="hformat">36-hour</div>
-        <div class="hwork">AI agents &amp; agent-based application development → Fraud Detection Agent</div>
-        <div class="houtcome">Participated</div>
-      </div>
-      <div class="hack">
-        <div class="hname">Smart India Hackathon</div>
-        <div class="hformat">SIH25029</div>
-        <div class="hwork">Authenticity Validator for Academia — AIGC detection &amp; verification</div>
-        <div class="houtcome">Participated</div>
-      </div>
-      <div class="hack">
-        <div class="hname">ISRO Hackathon</div>
-        <div class="hformat">Contest</div>
-        <div class="hwork">AstraGuard — AI environmental intelligence</div>
-        <div class="houtcome">Participated</div>
-      </div>
-      <div class="hack">
-        <div class="hname">VYNEDAM Talent Hunt 2K26</div>
-        <div class="hformat">36-hour</div>
-        <div class="hwork">Team hackathon entry</div>
-        <div class="houtcome">Participated</div>
-      </div>
-      <div class="hack">
-        <div class="hname">Amazon ML Summer School 2026</div>
-        <div class="hformat">Selection test</div>
-        <div class="hwork">ML &amp; coding assessment</div>
-        <div class="houtcome">Registered</div>
-      </div>
-      <div class="hack">
-        <div class="hname">Google Big Code</div>
-        <div class="hformat">Contest</div>
-        <div class="hwork">Coding contest</div>
-        <div class="houtcome">Participated</div>
-      </div>
-      <div class="hack">
-        <div class="hname">AI BUILD 2026</div>
-        <div class="hformat">Hackathon</div>
-        <div class="hwork">WaveX / DecisionOS — multi-agent decision intelligence</div>
-        <div class="houtcome">Participated</div>
-      </div>
-      <div class="hack">
-        <div class="hname">HackXtreme</div>
-        <div class="hformat">Hackathon</div>
-        <div class="hwork">Team hackathon build</div>
-        <div class="houtcome">Participated</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ SKILLS ============================ -->
-<section id="skills" class="section">
-  <div class="wrap">
-    <span class="label rv">05 — Technical Stack</span>
-    <h2 class="h-sec rv">Tools I actually reach for.</h2>
-    <p class="sub rv d1">Grouped by layer. Architecture is listed separately as prose — it's a way of thinking, not a tool you install.</p>
-
-    <div class="skills-grid">
-      <div class="skgroup rv">
-        <h3>Languages</h3>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip">C</span><span class="chip">C++</span></div>
-      </div>
-      <div class="skgroup rv d1">
-        <h3>Frontend</h3>
-        <div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Vite</span><span class="chip">Tailwind CSS</span><span class="chip">Radix UI</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
-      </div>
-      <div class="skgroup rv d2">
-        <h3>Backend</h3>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Flask</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">REST APIs</span><span class="chip">JWT</span><span class="chip">Celery</span></div>
-      </div>
-      <div class="skgroup rv">
-        <h3>Databases</h3>
-        <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Neon</span><span class="chip">MongoDB</span><span class="chip">SQLite</span><span class="chip">MySQL</span><span class="chip">Prisma</span><span class="chip">SQLAlchemy</span><span class="chip">Alembic</span></div>
-      </div>
-      <div class="skgroup rv d1">
-        <h3>AI / ML</h3>
-        <div class="chips"><span class="chip">Scikit-learn</span><span class="chip">TensorFlow</span><span class="chip">PyTorch</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">spaCy</span><span class="chip">networkx</span><span class="chip">NLP</span><span class="chip">RAG</span><span class="chip">AI agents</span><span class="chip">Knowledge graphs</span><span class="chip">LLM experimentation</span></div>
-      </div>
-      <div class="skgroup rv d2">
-        <h3>Infra &amp; Tools</h3>
-        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span><span class="chip">Vercel</span><span class="chip">Render</span><span class="chip">Railway</span><span class="chip">GitHub Pages</span><span class="chip">Ollama</span><span class="chip">Groq</span><span class="chip">LM Studio</span><span class="chip">Jupyter</span><span class="chip">VS Code</span></div>
-      </div>
-    </div>
-
-    <div class="arch-prose rv d2">
-      <span class="k">Architecture &amp; systems thinking</span>
-      <p><b>AST parsing · dependency graphs · knowledge graphs · modular architecture · additive-module design · RAG pipelines · service-layer design · local-first systems · system design.</b> These aren't libraries — they're how I decide where the boundaries go.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ FUNDAMENTALS ============================ -->
-<section id="fundamentals" class="section">
-  <div class="wrap">
-    <span class="label rv">06 — Fundamentals &amp; DSA</span>
-    <h2 class="h-sec rv">The theory under the systems.</h2>
-    <p class="sub rv d1">Building isn't the whole story. The fundamentals run in parallel — and they're what keep the systems honest.</p>
-
-    <div class="fund-grid">
-      <div class="fcard rv">
-        <h3>GATE CS 2027 <span class="badge">Prep</span></h3>
-        <p>Actively preparing for GATE Computer Science 2027 — the structured pass over core CS, top to bottom.</p>
-      </div>
-      <div class="fcard rv d1">
-        <h3>DSA in Java</h3>
-        <p>Binary search, linked lists, BSTs, tree traversal, inorder predecessor, and deletion operations — worked through by hand, not just called from a library.</p>
-        <div class="chips"><span class="chip">Java</span><span class="chip">Trees / BST</span><span class="chip">Linked lists</span><span class="chip">Binary search</span></div>
-      </div>
-      <div class="fcard rv d2">
-        <h3>Core CS</h3>
-        <p>Database management systems, operating systems, and data structures &amp; algorithms as the standing foundation.</p>
-        <div class="chips"><span class="chip">DBMS</span><span class="chip">Operating systems</span><span class="chip">DSA</span></div>
-      </div>
-      <div class="fcard rv d3">
-        <h3>SQL</h3>
-        <p>DDL, DML, DCL, TCL, and PL/SQL — the full command surface, plus schema design in real projects.</p>
-        <div class="chips"><span class="chip">DDL / DML</span><span class="chip">DCL / TCL</span><span class="chip">PL/SQL</span></div>
-      </div>
-      <div class="fcard rv d4">
-        <h3>ML Foundations</h3>
-        <p>Regression, classification, KNN, SVM, decision trees, random forest, PCA, scaling, regularization, EDA, and model evaluation.</p>
-        <div class="chips"><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">PCA</span><span class="chip">Model evaluation</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ RESEARCH ============================ -->
-<section id="research" class="section">
-  <div class="wrap">
-    <span class="label rv">07 — Research &amp; Publications</span>
-    <h2 class="h-sec rv">Research in progress.</h2>
-    <p class="sub rv d1">Stated plainly — nothing here is published yet.</p>
-
-    <div class="hack-list rv d1">
-      <div class="hack">
-        <div class="hname">CareerLens — graph-powered career guidance</div>
-        <div class="hformat">IEEE</div>
-        <div class="hwork">An IEEE conference paper on CareerLens's explainable, graph-based résumé-to-roadmap scoring (TF-IDF + skill-graph + demand).</div>
-        <div class="houtcome">In preparation</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================ JOURNEY ============================ -->
+<!-- ============================ CH.07 JOURNEY ============================ -->
 <section id="journey" class="section">
   <div class="wrap">
-    <span class="label rv">08 — Journey</span>
-    <h2 class="h-sec rv">Education &amp; timeline.</h2>
-    <p class="sub rv d1">Dates rebuilt from actual repository history — nothing backdated.</p>
+    <div class="chead rv">
+      <div class="ctag"><span class="n">CH.07</span><span class="l"></span><span class="t">The Journey</span></div>
+      <h2 class="h-sec">Education, growth &amp; <span class="serif">research.</span></h2>
+      <p class="sub">Dates rebuilt from actual repository history — nothing backdated. Research is stated plainly; nothing here is published yet.</p>
+    </div>
 
-    <div class="timeline">
+    <div class="timeline" id="timeline">
+      <div class="tl-fill" id="tlFill" aria-hidden="true"></div>
       <div class="tl rv">
         <div class="date">2024 — 2028</div>
         <h3>B.Tech — Computer Science (AI &amp; ML)</h3>
         <div class="org">Vardhaman College of Engineering · Hyderabad, India</div>
         <p>Four-year undergraduate program. Currently in the third year (3-1), CGPA 8.45. Building real systems throughout to complement the coursework with hands-on engineering.</p>
       </div>
-      <div class="tl rv d1">
+      <div class="tl rv">
         <div class="date">2026 · recent</div>
         <h3>Deployed systems &amp; developer intelligence</h3>
         <div class="org">CodeLens AI · DISCLOSURE · WaveX</div>
         <p>Shipping deployed systems: CodeLens AI — a tree-sitter software knowledge graph with a public accuracy ledger; DISCLOSURE — a project-execution workspace with local ML, live on Railway; and WaveX, a multi-agent decision engine from AI&nbsp;BUILD&nbsp;2026.</p>
       </div>
-      <div class="tl rv d2">
+      <div class="tl rv">
         <div class="date">2026 · mid</div>
         <h3>Applied AI systems</h3>
         <div class="org">SUSTAINA · CareerLens</div>
         <p>A RAG-based clinical decision-support OS (SUSTAINA) and a feature-complete, résumé-to-roadmap career-guidance system with explainable scoring (CareerLens).</p>
       </div>
-      <div class="tl rv d3">
+      <div class="tl rv">
         <div class="date">2026 · early</div>
         <h3>ML serving &amp; full-stack foundations</h3>
         <div class="org">Forest Fire Detection · Shortify · Nexus Pro</div>
         <p>Random-forest wildfire prediction served end-to-end (Forest Fire), a FastAPI URL shortener (Shortify), and the first sports-medicine application layer (Nexus Pro).</p>
       </div>
-      <div class="tl soft rv d4">
+      <div class="tl rv">
         <div class="date">2025</div>
         <h3>First AI-agent build</h3>
         <div class="org">Gemini Agentathon → Fraud Detection Agent</div>
         <p>A 36-hour agent-based build: an AI-assisted audit tool that flags risky transactions and explains why — the entry point into agent architecture.</p>
       </div>
+      <div class="tl soft rv">
+        <div class="date">In preparation</div>
+        <h3>Research — graph-powered career guidance</h3>
+        <div class="org">CareerLens · IEEE conference paper</div>
+        <p>An IEEE conference paper on CareerLens's explainable, graph-based résumé-to-roadmap scoring (TF-IDF + skill-graph + demand). In preparation — not yet submitted or published.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============================ CONTACT ============================ -->
-<section id="contact" class="section">
+<!-- ============================ CH.08 CONTACT ============================ -->
+<section id="contact" class="section invert">
   <div class="wrap">
-    <span class="label rv">09 — Contact</span>
+    <div class="outro">
+      <div class="ctag" style="justify-content:center"><span class="n">CH.08</span><span class="l"></span><span class="t">The Next Chapter</span></div>
+      <h2 class="big rv">Still learning. Still experimenting.<br>Still <span class="serif">building.</span></h2>
+      <p class="lead rv d1">I'm interested in working alongside ambitious engineers, exploring challenging problems, and contributing to products that make a meaningful difference. Open to internships in AI/ML, full-stack, or anything at the intersection.</p>
+    </div>
+
     <div class="contact-grid">
       <div class="contact-copy">
         <h2 class="rv">Let's build something <em>real.</em></h2>
-        <p class="rv d1">I'm looking for an internship in AI/ML engineering, full-stack, or anything at the intersection — somewhere I can contribute to real problems and grow alongside experienced engineers. If that's you, let's talk.</p>
+        <p class="rv d1">If you're building something interesting and want another engineer on it, the fastest way to reach me is email — or any of these.</p>
         <div class="socials rv d2">
           <a class="soc" href="mailto:psrisaicharan5@gmail.com">
-            <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
             <span><span class="sk">Email</span><span class="sv">psrisaicharan5@gmail.com</span></span>
           </a>
           <a class="soc" href="https://linkedin.com/in/pedaboini-sri-sai-charan-27389a27a" target="_blank" rel="noopener">
-            <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
+            <span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
             <span><span class="sk">LinkedIn</span><span class="sv">pedaboini-sri-sai-charan</span></span>
           </a>
           <a class="soc" href="https://github.com/Charan666-one" target="_blank" rel="noopener">
-            <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></span>
+            <span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg></span>
             <span><span class="sk">GitHub</span><span class="sv">Charan666-one</span></span>
+          </a>
+          <a class="soc" href="Resume.pdf?v=2026-09" download="P_Sri_Sai_Charan_Resume.pdf">
+            <span class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span><span class="sk">Résumé</span><span class="sv">Download PDF</span></span>
           </a>
         </div>
       </div>
 
       <form class="form rv d2" id="contactForm" novalidate>
         <div class="form-row">
-          <div class="field">
-            <label for="cf-name">Name</label>
-            <input id="cf-name" name="name" type="text" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label for="cf-email">Email</label>
-            <input id="cf-email" name="email" type="email" placeholder="you@email.com" required>
-          </div>
+          <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" placeholder="you@email.com" required></div>
         </div>
-        <div class="field">
-          <label for="cf-subject">Subject</label>
-          <input id="cf-subject" name="subject" type="text" placeholder="Internship · Collaboration · Other">
-        </div>
-        <div class="field">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" rows="5" placeholder="Tell me about the opportunity or what you're building…" required></textarea>
-        </div>
+        <div class="field"><label for="cf-subject">Subject</label><input id="cf-subject" name="subject" type="text" placeholder="Internship · Collaboration · Other"></div>
+        <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" rows="5" placeholder="Tell me about the opportunity or what you're building…" required></textarea></div>
         <button type="submit" class="form-submit" id="cf-submit">Send message →</button>
         <p class="form-msg" id="cf-msg" role="status" aria-live="polite"></p>
         <p class="form-alt">Prefer direct? Email <a href="mailto:psrisaicharan5@gmail.com">psrisaicharan5@gmail.com</a> — it reaches me fastest.</p>
@@ -1058,8 +911,8 @@
 
 <footer class="footer">
   <div class="fl">P. Sri Sai Charan</div>
-  <div class="ft">Built &amp; hand-coded · Hyderabad, India</div>
-  <div class="fm">AIML · VCE · 2024–2028</div>
+  <div>Built &amp; hand-coded · Hyderabad, India</div>
+  <div>AIML · VCE · 2024–2028</div>
 </footer>
 
 <script src="main.js"></script>
