@@ -87,14 +87,179 @@
     }
   }
 
-  /* ---------- Flagship expand / collapse ---------- */
+  /* ---------- Cinematic case-study overlay ---------- */
+  var overlay, dialog, lastFocus;
+
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
+
+  function buildOverlay() {
+    overlay = document.createElement('div');
+    overlay.className = 'cs-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Project case study');
+    overlay.innerHTML = '<div class="cs-scrim" data-close></div><article class="cs-dialog" tabindex="-1"></article>';
+    document.body.appendChild(overlay);
+    dialog = overlay.querySelector('.cs-dialog');
+    overlay.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-close')) closeOverlay();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeOverlay(); return; }
+      if (e.key === 'Tab') trapTab(e);
+    });
+  }
+
+  function trapTab(e) {
+    var f = Array.prototype.filter.call(
+      dialog.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])'),
+      function (el) { return el.offsetParent !== null; }
+    );
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  function diagramHTML(entry) {
+    var flow = entry.querySelector('.entry-detail .flow');
+    if (flow) {
+      var steps = Array.prototype.map.call(flow.querySelectorAll('b'), function (b) { return b.textContent; });
+      if (!steps.length) return '';
+      var inner = '', delay = 0;
+      steps.forEach(function (s, idx) {
+        inner += '<span class="cs-node lit" style="animation-delay:' + delay.toFixed(2) + 's">' + esc(s) + '</span>';
+        delay += 0.12;
+        if (idx < steps.length - 1) { inner += '<span class="cs-arrow" style="animation-delay:' + delay.toFixed(2) + 's">→</span>'; delay += 0.04; }
+      });
+      return '<div class="cs-diagram"><div class="cs-diagram-h">Architecture — pipeline</div><div class="cs-pipe">' + inner + '</div></div>';
+    }
+    var layers = entry.querySelectorAll('.entry-detail .layer');
+    if (layers.length) {
+      var li = '', d = 0;
+      Array.prototype.forEach.call(layers, function (L) {
+        var numEl = L.querySelector('.lnum'); var num = numEl ? numEl.textContent : '';
+        var nameEl = L.querySelector('.lname'); var name = '', sub = '';
+        if (nameEl) {
+          var small = nameEl.querySelector('small'); sub = small ? small.textContent : '';
+          name = (nameEl.childNodes[0] && nameEl.childNodes[0].textContent || nameEl.textContent).trim();
+        }
+        li += '<div class="cs-layer" style="animation-delay:' + d.toFixed(2) + 's"><span class="n">' + esc(num) +
+          '</span><span class="t">' + esc(name) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>';
+        d += 0.09;
+      });
+      return '<div class="cs-diagram"><div class="cs-diagram-h">Architecture — modules</div><div class="cs-layers">' + li + '</div></div>';
+    }
+    return '';
+  }
+
+  function render(num, statusHTML, title, pos, diagram, bodyHTML) {
+    dialog.innerHTML =
+      '<button class="cs-close" data-close aria-label="Close case study">✕ Close</button>' +
+      '<div class="cs-head"><div class="cs-kicker">' + (num ? '<span class="cs-num">' + num + '</span>' : '') + statusHTML + '</div>' +
+      '<h2 class="cs-title">' + title + '</h2>' + (pos ? '<p class="cs-pos">' + pos + '</p>' : '') + '</div>' +
+      diagram + bodyHTML;
+    openOverlay();
+  }
+
+  function openFromEntry(entry) {
+    var g = function (sel) { var el = entry.querySelector(sel); return el ? el.innerHTML : ''; };
+    var statusEl = entry.querySelector('.entry-right .status');
+    var diagram = diagramHTML(entry);
+    var src = entry.querySelector('.entry-detail .detail-body');
+    var bodyHTML = '';
+    if (src) {
+      var clone = src.cloneNode(true);
+      if (diagram) { var arch = clone.querySelector('.arch'); if (arch && arch.parentNode) arch.parentNode.removeChild(arch); }
+      bodyHTML = '<div class="cs-body">' + clone.innerHTML + '</div>';
+    }
+    render(g('.entry-num'), statusEl ? statusEl.outerHTML : '', g('.entry-title'), g('.entry-pos'), diagram, bodyHTML);
+  }
+
+  function openFromCard(card) {
+    var titleEl = card.querySelector('h3');
+    var statusEl = card.querySelector('.status');
+    var posEl = card.querySelector('.pos');
+    var chips = card.querySelector('.chips');
+    var links = card.querySelector('.scard-links');
+    var body = '<div class="cs-body">';
+    body += '<div class="detail-block"><span class="k">Overview</span><p>' + (posEl ? posEl.innerHTML : '') + '</p></div>';
+    if (chips) body += '<div class="detail-block"><span class="k">Tech</span>' + chips.outerHTML + '</div>';
+    if (links) body += links.outerHTML;
+    body += '</div>';
+    render('', statusEl ? statusEl.outerHTML : '', titleEl ? titleEl.innerHTML : '', '', '', body);
+  }
+
+  function openOverlay() {
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    overlay.scrollTop = 0;
+    var close = dialog.querySelector('.cs-close');
+    if (close) close.focus();
+  }
+  function closeOverlay() {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  buildOverlay();
+
+  /* Flagship entries → cinematic case study */
   Array.prototype.slice.call(document.querySelectorAll('.entry-head')).forEach(function (head) {
+    head.setAttribute('aria-haspopup', 'dialog');
+    head.removeAttribute('aria-expanded');
     head.addEventListener('click', function () {
       var entry = head.closest('.entry');
-      var open = entry.classList.toggle('open');
-      head.setAttribute('aria-expanded', String(open));
+      if (entry) openFromEntry(entry);
     });
   });
+
+  /* Compact cards → case study (with glow + view cue), links still work */
+  Array.prototype.slice.call(document.querySelectorAll('.scard')).forEach(function (card) {
+    card.classList.add('tilt');
+    var glow = document.createElement('span'); glow.className = 'glow'; glow.setAttribute('aria-hidden', 'true');
+    card.insertBefore(glow, card.firstChild);
+
+    var cue = document.createElement('button');
+    cue.className = 'view-cue'; cue.type = 'button';
+    cue.innerHTML = 'View case study <span aria-hidden="true">→</span>';
+    cue.addEventListener('click', function (e) { e.stopPropagation(); openFromCard(card); });
+    card.appendChild(cue);
+
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a') || e.target.closest('.view-cue')) return;
+      openFromCard(card);
+    });
+  });
+
+  /* ---------- Pointer-tracking 3D tilt (fine pointers only) ---------- */
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (!reduceMotion && finePointer) {
+    Array.prototype.slice.call(document.querySelectorAll('.scard.tilt')).forEach(function (el) {
+      var raf;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        var cx = (e.clientX - r.left) / r.width - 0.5;
+        var cy = (e.clientY - r.top) / r.height - 0.5;
+        var glow = el.querySelector('.glow');
+        if (glow) { glow.style.left = (e.clientX - r.left) + 'px'; glow.style.top = (e.clientY - r.top) + 'px'; }
+        el.classList.add('tilting');
+        if (raf) cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          el.style.transform = 'perspective(900px) rotateY(' + (cx * 6) + 'deg) rotateX(' + (-cy * 6) + 'deg)';
+        });
+      });
+      el.addEventListener('pointerleave', function () {
+        if (raf) cancelAnimationFrame(raf);
+        el.classList.remove('tilting');
+        el.style.transform = '';
+      });
+    });
+  }
 
   /* ---------- Project filter ---------- */
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter'));
