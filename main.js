@@ -46,48 +46,53 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- Scroll reveal / scrub (every section, not just the hero) ---------- */
+  /* ---------- Scroll reveal / scrub (cinematic motion on EVERY section) ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.rv'));
   var rvSmall = window.matchMedia('(max-width: 820px)').matches;
 
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(function (el) { el.classList.add('in'); });
-  } else if (rvSmall) {
-    /* Mobile: light one-shot reveal (cheap, no per-frame work) */
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach(function (el) { io.observe(el); });
   } else {
-    /* Desktop: continuous, reversible scroll-scrub across every section.
-       Content rises + fades as it enters from the bottom and reverses on
-       scroll-up; section headings/labels drift (parallax) through their
-       visible life. Readable — only the lower edge fades; middle & top
-       stay fully lit. Runs only while scrolling (rAF-throttled). */
+    /* Continuous, reversible scroll-scrub across every section — the same
+       cinematic feel as the hero, page-wide. Content rises + fades as it
+       enters and reverses on scroll-up; headings drift and gently zoom;
+       labels and cards get a bounded parallax so the page reads in layers.
+       Stays readable (only the lower edge fades) and runs only while
+       scrolling (rAF-throttled). Motion is scaled down on small screens. */
+    var mo = rvSmall ? 0.6 : 1;                           // motion scale (gentler on phones)
     revealEls.forEach(function (el) { el.classList.add('in'); el.style.transition = 'none'; });
     var rvTops = new Array(revealEls.length);
     var rvH = new Array(revealEls.length);
     function clampR(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function bound(v, m) { return v > m ? m : (v < -m ? -m : v); }
     function scrubReveal() {
       var vh = window.innerHeight, i;
-      for (i = 0; i < revealEls.length; i++) {        // read pass (batched → no layout thrash)
+      for (i = 0; i < revealEls.length; i++) {            // read pass (batched → no layout thrash)
         var rect = revealEls[i].getBoundingClientRect();
         rvTops[i] = rect.top; rvH[i] = rect.height;
       }
-      for (i = 0; i < revealEls.length; i++) {         // write pass
-        var el = revealEls[i];
+      for (i = 0; i < revealEls.length; i++) {             // write pass (transforms only)
+        var el = revealEls[i], cl = el.classList;
         var r = rvTops[i] / vh;
-        var k = clampR((0.95 - r) / 0.25);             // enter across the lower 25% band
-        var y = (1 - k) * 30;
-        if (el.classList.contains('h-sec') || el.classList.contains('label')) {
-          var c = (rvTops[i] + rvH[i] / 2) / vh - 0.5;  // centre offset from mid-viewport
-          if (c > 0.8) c = 0.8; else if (c < -0.8) c = -0.8;  // bound so off-screen stays sane
-          y += c * 26;                                  // gentle, bounded parallax drift
+        var k = clampR((0.96 - r) / 0.26);                 // reveal as it enters from the bottom
+        var y = (1 - k) * 34 * mo;                         // rise
+        var c = bound((rvTops[i] + rvH[i] / 2) / vh - 0.5, 0.9);  // centre offset from mid-viewport
+        var tf;
+        if (cl.contains('h-sec')) {
+          y += c * 46 * mo;                                // strong heading parallax
+          tf = 'translateY(' + y.toFixed(1) + 'px) scale(' + (0.965 + 0.035 * k).toFixed(4) + ')';
+        } else if (cl.contains('label')) {
+          y += c * 34 * mo;                                // label drift
+          tf = 'translateY(' + y.toFixed(1) + 'px)';
+        } else if (cl.contains('entry') || cl.contains('scard') || cl.contains('fcard') ||
+                   cl.contains('tl') || cl.contains('hack') || cl.contains('skgroup')) {
+          y += c * 12 * mo;                                // subtle depth parallax on cards
+          tf = 'translateY(' + y.toFixed(1) + 'px)';
+        } else {
+          tf = (y > 0.1 || y < -0.1) ? 'translateY(' + y.toFixed(1) + 'px)' : 'none';
         }
         el.style.opacity = k.toFixed(3);
-        el.style.transform = (y > 0.1 || y < -0.1) ? 'translateY(' + y.toFixed(1) + 'px)' : 'none';
+        el.style.transform = tf;
       }
     }
     var rvTick = false;
