@@ -46,17 +46,57 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- Scroll reveal ---------- */
+  /* ---------- Scroll reveal / scrub (every section, not just the hero) ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  var rvSmall = window.matchMedia('(max-width: 820px)').matches;
+
   if (reduceMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach(function (el) { el.classList.add('in'); });
-  } else {
+  } else if (rvSmall) {
+    /* Mobile: light one-shot reveal (cheap, no per-frame work) */
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    /* Desktop: continuous, reversible scroll-scrub across every section.
+       Content rises + fades as it enters from the bottom and reverses on
+       scroll-up; section headings/labels drift (parallax) through their
+       visible life. Readable — only the lower edge fades; middle & top
+       stay fully lit. Runs only while scrolling (rAF-throttled). */
+    revealEls.forEach(function (el) { el.classList.add('in'); el.style.transition = 'none'; });
+    var rvTops = new Array(revealEls.length);
+    var rvH = new Array(revealEls.length);
+    function clampR(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function scrubReveal() {
+      var vh = window.innerHeight, i;
+      for (i = 0; i < revealEls.length; i++) {        // read pass (batched → no layout thrash)
+        var rect = revealEls[i].getBoundingClientRect();
+        rvTops[i] = rect.top; rvH[i] = rect.height;
+      }
+      for (i = 0; i < revealEls.length; i++) {         // write pass
+        var el = revealEls[i];
+        var r = rvTops[i] / vh;
+        var k = clampR((0.95 - r) / 0.25);             // enter across the lower 25% band
+        var y = (1 - k) * 30;
+        if (el.classList.contains('h-sec') || el.classList.contains('label')) {
+          var c = (rvTops[i] + rvH[i] / 2) / vh - 0.5;  // centre offset from mid-viewport
+          if (c > 0.8) c = 0.8; else if (c < -0.8) c = -0.8;  // bound so off-screen stays sane
+          y += c * 26;                                  // gentle, bounded parallax drift
+        }
+        el.style.opacity = k.toFixed(3);
+        el.style.transform = (y > 0.1 || y < -0.1) ? 'translateY(' + y.toFixed(1) + 'px)' : 'none';
+      }
+    }
+    var rvTick = false;
+    function rvOnScroll() {
+      if (!rvTick) { rvTick = true; requestAnimationFrame(function () { scrubReveal(); rvTick = false; }); }
+    }
+    window.addEventListener('scroll', rvOnScroll, { passive: true });
+    window.addEventListener('resize', rvOnScroll, { passive: true });
+    scrubReveal();
   }
 
   /* ---------- Hero typed effect ---------- */
