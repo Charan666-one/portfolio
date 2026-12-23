@@ -334,3 +334,59 @@
     });
   }
 })();
+
+/* ============================================================
+   Cinematic scroll-told hero — still-scrub (Ken-Burns + parallax)
+   The pinned hero is driven by ONE smoothed scroll value, so the
+   push-in, copy drift and fade hand-off all reverse on scroll-up.
+   No video, no 3D. Static layout handles mobile / reduced-motion.
+   ============================================================ */
+(function () {
+  'use strict';
+  var cinema = document.getElementById('heroCinema');
+  if (!cinema) return;
+  var pin  = cinema.querySelector('.hero-pin');
+  var copy = cinema.querySelector('.hero-copy');
+  var img  = cinema.querySelector('.hero-photo img');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var noPin  = window.matchMedia('(max-width: 820px)').matches;
+  if (reduce || noPin || !pin) return;   // CSS static layout covers these
+
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  var top = 0, dist = 1;
+  function measure() {
+    var r = cinema.getBoundingClientRect();
+    top = r.top + window.scrollY;
+    dist = Math.max(1, cinema.offsetHeight - window.innerHeight);
+  }
+  measure();
+  window.addEventListener('resize', measure, { passive: true });
+
+  var target = clamp((window.scrollY - top) / dist);
+  var p = target, applied = -1;
+  window.addEventListener('scroll', function () {
+    target = clamp((window.scrollY - top) / dist);
+  }, { passive: true });
+
+  function apply(v) {
+    var eo = 1 - Math.pow(1 - v, 3);
+    if (img)  img.style.transform  = 'scale(' + (1.06 + 0.16 * eo).toFixed(4) + ') translateY(' + (-v * 20).toFixed(1) + 'px)';
+    if (copy) copy.style.transform = 'translateY(' + (-v * 42).toFixed(1) + 'px)';
+    var ex = clamp((v - 0.72) / 0.28);
+    pin.style.opacity = (1 - ex * 0.5).toFixed(3);
+    pin.style.transform = 'translateY(' + (-ex * 42).toFixed(1) + 'px)';
+  }
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    p += (target - p) * (1 - Math.exp(-dt * 7));
+    if (Math.abs(target - p) < 0.0004) p = target;
+    if (p !== applied) { apply(p); applied = p; }
+    requestAnimationFrame(frame);
+  }
+  apply(p); applied = p;
+  requestAnimationFrame(frame);
+})();

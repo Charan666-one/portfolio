@@ -35,6 +35,15 @@
 
 <link rel="stylesheet" href="styles.css">
 
+<script>
+  (function () {
+    document.documentElement.className += ' js';
+    document.addEventListener('DOMContentLoaded', function () {
+      var c = document.getElementById('heroCinema');
+      if (c) requestAnimationFrame(function () { requestAnimationFrame(function () { c.classList.add('play'); }); });
+    });
+  })();
+</script>
 </head>
 <body>
 
@@ -72,16 +81,18 @@
 
 <main id="top">
 
-<!-- ============================ HERO ============================ -->
+<!-- ============================ HERO (cinematic scroll-told) ============================ -->
+<div class="hero-cinema" id="heroCinema">
+<div class="hero-pin">
 <header class="hero section" style="border-top:none">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <span class="pill"><span class="live" aria-hidden="true"></span>Open to internships · Hyderabad, IN</span>
-      <h1 class="hero-name">P. Sri Sai&nbsp;Charan</h1>
-      <p class="hero-role"><b>AI/ML Engineering</b></p>
-      <p class="hero-sub">Third-year B.Tech CSE (AI&nbsp;&amp;&nbsp;ML) at Vardhaman College of Engineering, Hyderabad. <span class="typed" id="typed"></span><span class="caret" aria-hidden="true">▍</span></p>
+      <span class="pill hero-beat" style="--d:0s"><span class="live" aria-hidden="true"></span>Open to internships · Hyderabad, IN</span>
+      <h1 class="hero-name hero-beat" style="--d:.08s">P. Sri Sai&nbsp;Charan</h1>
+      <p class="hero-role hero-beat" style="--d:.16s"><b>AI/ML Engineering</b></p>
+      <p class="hero-sub hero-beat" style="--d:.24s">Third-year B.Tech CSE (AI&nbsp;&amp;&nbsp;ML) at Vardhaman College of Engineering, Hyderabad. <span class="typed" id="typed"></span><span class="caret" aria-hidden="true">▍</span></p>
 
-      <div class="hero-ctas">
+      <div class="hero-ctas hero-beat" style="--d:.34s">
         <a href="#work" class="btn btn-primary">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           View work
@@ -96,7 +107,7 @@
         </a>
       </div>
 
-      <div class="hero-stats">
+      <div class="hero-stats hero-beat" style="--d:.46s">
         <div class="stat"><div class="num">8.45</div><div class="lbl">CGPA</div></div>
         <div class="stat"><div class="num">16</div><div class="lbl">Projects</div></div>
         <div class="stat"><div class="num">7</div><div class="lbl">Hackathons</div></div>
@@ -104,7 +115,7 @@
       </div>
     </div>
 
-    <figure class="hero-photo">
+    <figure class="hero-photo hero-beat" style="--d:.2s">
       <picture>
         <source srcset="Profile.webp" type="image/webp">
         <img src="Profile.jpeg" alt="Portrait of P. Sri Sai Charan" width="330" height="330" fetchpriority="high">
@@ -113,6 +124,8 @@
     </figure>
   </div>
 </header>
+</div>
+</div>
 
 <!-- ticker -->
 <div class="ticker" aria-hidden="true">
