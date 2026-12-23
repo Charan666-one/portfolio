@@ -220,7 +220,6 @@
 
   /* Compact cards → case study (with glow + view cue), links still work */
   Array.prototype.slice.call(document.querySelectorAll('.scard')).forEach(function (card) {
-    card.classList.add('tilt');
     var glow = document.createElement('span'); glow.className = 'glow'; glow.setAttribute('aria-hidden', 'true');
     card.insertBefore(glow, card.firstChild);
 
@@ -236,27 +235,16 @@
     });
   });
 
-  /* ---------- Pointer-tracking 3D tilt (fine pointers only) ---------- */
+  /* ---------- Pointer-tracked hover glow (fine pointers only, flat) ---------- */
   var finePointer = window.matchMedia('(pointer: fine)').matches;
-  if (!reduceMotion && finePointer) {
-    Array.prototype.slice.call(document.querySelectorAll('.scard.tilt')).forEach(function (el) {
-      var raf;
+  if (finePointer) {
+    Array.prototype.slice.call(document.querySelectorAll('.scard')).forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
-        var r = el.getBoundingClientRect();
-        var cx = (e.clientX - r.left) / r.width - 0.5;
-        var cy = (e.clientY - r.top) / r.height - 0.5;
         var glow = el.querySelector('.glow');
-        if (glow) { glow.style.left = (e.clientX - r.left) + 'px'; glow.style.top = (e.clientY - r.top) + 'px'; }
-        el.classList.add('tilting');
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          el.style.transform = 'perspective(900px) rotateY(' + (cx * 6) + 'deg) rotateX(' + (-cy * 6) + 'deg)';
-        });
-      });
-      el.addEventListener('pointerleave', function () {
-        if (raf) cancelAnimationFrame(raf);
-        el.classList.remove('tilting');
-        el.style.transform = '';
+        if (!glow) return;
+        var r = el.getBoundingClientRect();
+        glow.style.left = (e.clientX - r.left) + 'px';
+        glow.style.top = (e.clientY - r.top) + 'px';
       });
     });
   }

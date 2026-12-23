@@ -665,32 +665,14 @@ a { color: inherit; text-decoration: none; }
   .rv { opacity: 1 !important; transform: none !important; filter: none !important; }
   .ticker-track { animation: none !important; }
   .caret { animation: none !important; }
-  #gl { display: none !important; }
 }
 
-/* ============================================================
-   WEBGL IMMERSIVE BACKGROUND + CINEMATIC ATMOSPHERE
-   ============================================================ */
-#gl {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  opacity: 0; transition: opacity 1.4s ease;
-}
-#gl.ready { opacity: 1; }
-
-/* Vignette + ambient accent glow — sits above canvas, below content */
-.atmos {
-  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+/* Static, flat background warmth (no WebGL, no 3D) */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(130% 92% at 50% -12%, rgba(61,255,160,0.10), transparent 52%),
-    radial-gradient(120% 120% at 50% 50%, transparent 56%, rgba(3,4,7,0.62) 100%);
-  mix-blend-mode: normal;
-}
-/* Fallback glow when WebGL is off / reduced-motion — never looks bare */
-body.no-gl .atmos {
-  background:
-    radial-gradient(118% 82% at 82% -4%, rgba(61,255,160,0.13), transparent 48%),
-    radial-gradient(90% 72% at 8% 14%, rgba(138,147,255,0.07), transparent 52%),
-    radial-gradient(120% 120% at 50% 55%, transparent 54%, rgba(3,4,7,0.66) 100%);
+    radial-gradient(118% 80% at 80% -6%, rgba(61,255,160,0.08), transparent 46%),
+    radial-gradient(120% 120% at 50% 55%, transparent 58%, rgba(3,4,7,0.55) 100%);
 }
 
 /* ============================================================
@@ -710,18 +692,17 @@ body.no-gl .atmos {
 .hero-photo img { box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 80px rgba(61,255,160,0.07); }
 
 /* ============================================================
-   3D TILT (pointer-reactive cards) — JS-driven, GPU transforms
+   CARD HOVER (flat lift + pointer-tracked glow — no 3D)
    ============================================================ */
-.tilt { transform-style: preserve-3d; transition: transform .4s cubic-bezier(.2,.6,.25,1), border-color .3s, box-shadow .3s; }
-.tilt.tilting { transition: border-color .3s, box-shadow .3s; }
-.scard.tilt:hover { box-shadow: 0 24px 70px rgba(0,0,0,0.5), 0 0 40px rgba(61,255,160,0.06); }
+.scard { transition: border-color .3s, box-shadow .3s, transform .3s cubic-bezier(.2,.6,.25,1); }
+.scard:hover { transform: translateY(-4px); box-shadow: 0 24px 70px rgba(0,0,0,0.5), 0 0 40px rgba(61,255,160,0.06); }
 .scard .glow {
   position: absolute; width: 260px; height: 260px; border-radius: 50%;
   background: radial-gradient(circle, rgba(61,255,160,0.16), transparent 68%);
   opacity: 0; transition: opacity .3s; pointer-events: none; transform: translate(-50%,-50%);
   z-index: 0;
 }
-.scard.tilt:hover .glow { opacity: 1; }
+.scard:hover .glow { opacity: 1; }
 .scard > * { position: relative; z-index: 1; }
 
 /* Clickable project cards get a "case study" cue */
