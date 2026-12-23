@@ -112,13 +112,18 @@ html:not(.js) #intro{display:none}
 .nav{position:fixed;top:18px;left:0;right:0;z-index:110;display:flex;align-items:center;
   justify-content:space-between;gap:16px;padding:0 var(--pad);pointer-events:none}
 .nav>*{pointer-events:auto}
-.brand{font-family:var(--ui);font-weight:600;font-size:.92rem;letter-spacing:-.01em;
-  display:flex;align-items:center;gap:9px;color:var(--ink);
-  padding:10px 16px;border-radius:40px;background:rgba(16,12,13,.5);border:1px solid var(--line);
-  backdrop-filter:blur(12px);transition:border-color .3s,background .3s}
-.brand .d{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--glow);
-  flex:none;animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+/* scrim so page content can't bleed through the transparent nav at the top */
+.nav::before{content:"";position:absolute;left:0;right:0;top:-18px;height:86px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--bg) 20%,rgba(6,5,12,.72) 55%,transparent 100%)}
+.brand{font-family:var(--ui);font-weight:700;font-size:1rem;letter-spacing:-.02em;
+  display:inline-flex;align-items:baseline;gap:0;color:var(--ink);
+  padding:10px 18px;border-radius:40px;background:rgba(18,14,30,.55);border:1px solid var(--line);
+  backdrop-filter:blur(12px);transition:border-color .3s,background .3s,box-shadow .3s}
+.brand:hover{border-color:rgba(168,85,247,.45);box-shadow:0 0 26px rgba(168,85,247,.2)}
+.brand .bn{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.brand .bdot{color:var(--cyan);text-shadow:0 0 14px var(--glow-cyan);margin-left:1px;
+  animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 .nav-links{list-style:none;display:flex;align-items:center;gap:4px;
   padding:7px 10px;border-radius:40px;background:rgba(16,12,13,.6);border:1px solid var(--line);
   backdrop-filter:blur(14px)}
