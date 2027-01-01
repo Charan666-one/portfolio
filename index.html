@@ -391,7 +391,7 @@
                   <li class="done"><span class="m">✓</span><strong>Honest evaluation</strong> — the duration model is scored by leave-one-out error against a median baseline, and the app says whether it actually beats it</li>
                   <li class="done"><span class="m">✓</span>Optional Groq / Claude assist via strict structured outputs, re-validated server-side</li>
                   <li class="done"><span class="m">✓</span>A manual fallback for every AI feature; verified SQLite backups, 30-day soft-delete, full JSON export/import</li>
-                  <li class="done"><span class="m">✓</span><strong>44 passing pytest tests</strong>; deployed to Railway with debugged production config</li>
+                  <li class="done"><span class="m">✓</span><strong>186 passing pytest tests</strong>; deployed to Railway with debugged production config</li>
                 </ul>
               </div>
               <div class="detail-block" style="margin-top:1.3rem"><span class="k">Tech</span>
@@ -477,7 +477,7 @@
                   <li class="done"><span class="m">✓</span>Hybrid explainable scorer (TF-IDF + skill-graph + demand) with per-component breakdown</li>
                   <li class="done"><span class="m">✓</span>Roadmap engine ranking highest-impact missing skills</li>
                   <li class="done"><span class="m">✓</span>JWT auth (bcrypt / passlib / python-jose); PostgreSQL + Alembic</li>
-                  <li class="done"><span class="m">✓</span>126 backend tests (pytest, against a real PostgreSQL) running in CI</li>
+                  <li class="done"><span class="m">✓</span>302 backend tests (pytest, against a real PostgreSQL) running in CI</li>
                 </ul>
                 <div class="lg-h built">Deployment</div>
                 <ul>
@@ -613,8 +613,8 @@
           <span class="entry-num">009</span>
           <span class="entry-main">
             <span class="entry-title">Nexus Pro</span>
-            <span class="entry-pos">Sports-medicine &amp; athlete-health dashboard for anti-doping monitoring — built as an application-layer system.</span>
-            <span class="entry-tech">React · TypeScript · Node.js · Express · Prisma · SQLite · JWT</span>
+            <span class="entry-pos">Sports-medicine &amp; athlete-health dashboard for anti-doping monitoring — reads lab reports and flags unusual results for review.</span>
+            <span class="entry-tech">React · TypeScript · Node.js · Express · Prisma · SQLite · OCR · Isolation Forest</span>
           </span>
           <span class="entry-right"><span class="status progress"><span class="sd"></span>In progress</span><span class="entry-arrow" aria-hidden="true">→</span></span>
         </button>
@@ -622,12 +622,12 @@
           <div class="detail-grid">
             <div>
               <div class="detail-block"><span class="k">The problem</span><p>Anti-doping and athlete-health monitoring needs a real application around it — dashboards, an auth model, and a data layer — before any modelling is worth attaching.</p></div>
-              <div class="detail-block"><span class="k">The approach</span><p>The real work here is the <strong>application layer</strong>: React + TypeScript + Vite dashboards with Radix UI and Recharts, a Node.js + Express REST API, a Prisma + SQLite data layer, and JWT-based auth.</p></div>
-              <div class="detail-block"><span class="k">Honest scope</span><p>This is early — a small number of commits on top of a scaffold. Earlier concepts for OCR ingestion, anomaly detection, and live streaming are <strong>not built</strong>, so I don't claim them here. This entry describes the application layer only, and merges two related repositories into one honest project.</p></div>
+              <div class="detail-block"><span class="k">The approach</span><p>Upload a <strong>PDF, image or CSV</strong> lab report and it is parsed (with OCR for images), its markers are normalised and checked for impossible values, then a deterministic engine scores risk and <strong>flags anomalies against the athlete's own baseline</strong>. Around that sit React + TypeScript + Vite dashboards with Radix UI and Recharts, a Node.js + Express REST API, a Prisma + SQLite data layer, and JWT-based auth.</p></div>
+              <div class="detail-block"><span class="k">Honest scope</span><p>Report ingestion, anomaly scoring and live alerts over authenticated Socket.IO are built, with <strong>19 passing tests</strong> on extraction, normalisation, validation, anomaly rules and field encryption. It has only seen sample data so far: it isn't deployed, and it hasn't been tried on real lab reports.</p></div>
             </div>
             <div>
               <div class="detail-block"><span class="k">Tech</span>
-                <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Radix UI</span><span class="chip">Recharts</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">SQLite</span><span class="chip">JWT</span><span class="chip">REST</span></div>
+                <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Radix UI</span><span class="chip">Recharts</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Prisma</span><span class="chip">SQLite</span><span class="chip">JWT</span><span class="chip">Socket.IO</span><span class="chip">Tesseract OCR</span><span class="chip">Isolation Forest</span><span class="chip">Vitest</span><span class="chip">REST</span></div>
               </div>
               <p class="note">Repository is being cleaned up before it's linked here.</p>
             </div>
